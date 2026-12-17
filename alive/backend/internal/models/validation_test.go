@@ -1,6 +1,9 @@
 package models
 
-import "testing"
+import (
+	"strings"
+	"testing"
+)
 
 func TestValidMediaURL(t *testing.T) {
 	for _, value := range []string{"/media/photos/still-water.jpg", "/media/audio/soft-focus-01.wav"} {
@@ -41,16 +44,17 @@ func TestValidateRelationships(t *testing.T) {
 		t.Fatal(err)
 	}
 	tests := map[string]func(*Archive){
-		"missing album":   func(a *Archive) { a.Photos[0].AlbumID = "missing" },
-		"missing release": func(a *Archive) { a.Tracks[0].ReleaseID = "missing" },
-		"missing track":   func(a *Archive) { a.Releases[0].TrackIDs = []string{"missing"} },
-		"unlisted track":  func(a *Archive) { a.Releases[0].TrackIDs = []string{} },
-		"duplicate track": func(a *Archive) { a.Releases[0].TrackIDs = []string{"track", "track"} },
-		"duplicate photo": func(a *Archive) { a.Photos = append(a.Photos, a.Photos[0]) },
-		"unsafe media":    func(a *Archive) { a.Photos[0].Src = "/media/../private.jpg" },
-		"missing alt":     func(a *Archive) { a.Photos[0].Alt = "" },
-		"bad dimensions":  func(a *Archive) { a.Photos[0].Height = 0 },
-		"bad duration":    func(a *Archive) { a.Tracks[0].Duration = -1 },
+		"missing album":     func(a *Archive) { a.Photos[0].AlbumID = "missing" },
+		"missing release":   func(a *Archive) { a.Tracks[0].ReleaseID = "missing" },
+		"missing track":     func(a *Archive) { a.Releases[0].TrackIDs = []string{"missing"} },
+		"unlisted track":    func(a *Archive) { a.Releases[0].TrackIDs = []string{} },
+		"duplicate track":   func(a *Archive) { a.Releases[0].TrackIDs = []string{"track", "track"} },
+		"duplicate photo":   func(a *Archive) { a.Photos = append(a.Photos, a.Photos[0]) },
+		"unsafe media":      func(a *Archive) { a.Photos[0].Src = "/media/../private.jpg" },
+		"missing alt":       func(a *Archive) { a.Photos[0].Alt = "" },
+		"overlong ru title": func(a *Archive) { a.Photos[0].RU = &Localized{Title: strings.Repeat("я", 81)} },
+		"bad dimensions":    func(a *Archive) { a.Photos[0].Height = 0 },
+		"bad duration":      func(a *Archive) { a.Tracks[0].Duration = -1 },
 	}
 	for name, mutate := range tests {
 		t.Run(name, func(t *testing.T) {

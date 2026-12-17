@@ -6,9 +6,12 @@
   pointer-events: none;
 }
 .music-mounted .site-header > * { pointer-events: auto; }
-/* The release title owns the top-left corner here, so the navigation stays centred. */
-.music-mounted .site-header { justify-content: center; }
-.music-mounted .site-header .theme-toggle { margin-left: 22px; }
+/* Navigation keeps to the left edge as on every page; the release title sits below it,
+   both on the archive's own edge (the --edge value of .music-archive). */
+.music-mounted .site-header { padding-inline: clamp(14px, 1.35vw, 32px); }
+/* Language and theme follow the links: the right edge is covered by the next disc. */
+.music-mounted .site-header .lang-toggle { margin-left: 30px; }
+.music-mounted .site-header .theme-toggle { margin-left: 6px; }
 .music-mounted .film-grain { --grain-opacity: .26; }
 /* The listening room ends on the next disc, cropped by the page edge, without the site footer. */
 .music-mounted .site-footer { display: none; }
@@ -40,7 +43,7 @@
 .release-introduction {
   position: absolute;
   z-index: 30;
-  top: var(--edge);
+  top: calc(var(--edge) + 62px);
   left: var(--edge);
   width: clamp(210px, 21vw, 470px);
   pointer-events: none;
@@ -164,12 +167,12 @@
 }
 
 @media (max-width: 890px) {
-  .release-introduction { top: 65px; width: 200px; }
+  .release-introduction { top: 72px; width: 200px; }
   .disc-actions button { min-width: 148px; }
   .disc-pagination { gap: 2px; }
 }
 @media (max-width: 699px), (max-aspect-ratio: 9/10) {
-  .release-introduction { inset: 65px var(--edge) auto; width: auto; }
+  .release-introduction { inset: 72px var(--edge) auto; width: auto; }
   .release-introduction h2 { font-size: clamp(21px, 5.35vw, 34px); }
   .disc-navigation { grid-template-columns: 1fr auto; row-gap: clamp(5px, 4vh, 45px); }
   .music-scene:has(.release-index [aria-expanded="true"]) .disc-actions { visibility: hidden; }
@@ -179,6 +182,8 @@
 @media (max-width: 600px) {
   .music-archive { margin-top: -76px; }
   .music-mounted .site-header { padding-inline: var(--edge, 14px); justify-content: flex-end; }
+  /* The release title needs this corner; the language choice stays in the menu. */
+  .music-mounted .site-header .lang-toggle { display: none; }
   .music-mounted .site-header .theme-toggle { margin-left: 4px; }
   .release-introduction { top: 16px; }
   .release-introduction h2 { max-width: calc(100% - 104px); margin-bottom: 8px; min-height: 30px; }

@@ -18,7 +18,14 @@
         if (theme !== 'light' && theme !== 'dark') theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
         document.documentElement.dataset.theme = theme
         if (theme === 'dark') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#151513')
-      })()
+      })();
+      // Language: the saved choice, else the browser language. Mirrors src/i18n.ts.
+      (function () {
+        var lang
+        try { lang = localStorage.getItem('alive-lang') } catch (error) { lang = null }
+        if (lang !== 'en' && lang !== 'ru') lang = /^(ru|be|kk)\b/i.test(navigator.language || '') ? 'ru' : 'en'
+        document.documentElement.lang = lang
+      })();
     </script>
   </head>
   <body>

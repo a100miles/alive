@@ -2,6 +2,7 @@
 import { ArrowDown, ArrowUp, ArrowLeft } from 'lucide-react'
 import type { Album, Photo } from '../types'
 import { MediaImage } from '../components/MediaImage'
+import { useT } from '../i18n'
 import { PhotoViewer } from './PhotoViewer'
 import { PhotoStrip } from './PhotoStrip'
 import { useViewport } from '../hooks/useViewport'
@@ -22,6 +23,7 @@ function writeStyle(element: HTMLElement, key: StyleKey, value: string) {
 }
 
 function PhotoReel({ photos, albums, album, onAlbum, onStrip }: { photos: Photo[]; albums: Album[]; album: string; onAlbum: (id: string) => void; onStrip: () => void }) {
+  const t = useT()
   const viewport = useViewport()
   const reel = useRef<HTMLElement>(null)
   const toolbar = useRef<HTMLDivElement>(null)
@@ -76,33 +78,34 @@ function PhotoReel({ photos, albums, album, onAlbum, onStrip }: { photos: Photo[
   useLayoutEffect(() => { if (document.activeElement?.classList.contains('reel-plane')) planes.current[index]?.focus({preventScroll:true}) }, [index])
   const current = photos[index]
   return <section ref={reel} className="photo-reel" style={{ '--reel-height': `${height}px` } as CSSProperties}>
-    <div ref={toolbar} className="reel-toolbar"><div><h1 tabIndex={-1}>Moments, held.</h1><p>A collection of things that asked me to stop.</p></div><div className="reel-filters" role="group" aria-label="Photography collection"><button data-album="all" aria-pressed={album === 'all'} onClick={() => onAlbum('all')}>All moments</button>{albums.map(item => <button data-album={item.id} key={item.id} aria-pressed={item.id === album} onClick={() => onAlbum(item.id)}>{item.title}</button>)}<button data-view-switch onClick={onStrip}>Horizontal view</button></div></div>
+    <div ref={toolbar} className="reel-toolbar"><div><h1 tabIndex={-1}>{t.photos.title}</h1><p>{t.photos.lead}</p></div><div className="reel-filters" role="group" aria-label={t.photos.collection}><button data-album="all" aria-pressed={album === 'all'} onClick={() => onAlbum('all')}>{t.photos.all}</button>{albums.map(item => <button data-album={item.id} key={item.id} aria-pressed={item.id === album} onClick={() => onAlbum(item.id)}>{item.title}</button>)}<button data-view-switch onClick={onStrip}>{t.photos.horizontal}</button></div></div>
     {current ? <>
-      <div className="reel-stage" ref={surface} tabIndex={0} role="region" aria-roledescription="carousel" aria-label="Photograph reel. Scroll, drag vertically, or use arrow keys." {...bind} onKeyDown={event => {
+      <div className="reel-stage" ref={surface} tabIndex={0} role="region" aria-roledescription="carousel" aria-label={t.photos.reel} {...bind} onKeyDown={event => {
         if (['ArrowDown','ArrowRight','ArrowUp','ArrowLeft'].includes(event.key)) { event.preventDefault(); move(event.key === 'ArrowDown' || event.key === 'ArrowRight' ? 1 : -1) }
         if (event.key === 'Home' || event.key === 'End') { event.preventDefault(); goTo(event.key === 'Home' ? 0 : photos.length - 1) }
         if (event.key === 'Escape') event.currentTarget.blur()
         if (event.key === 'Enter' && event.target === event.currentTarget) { event.preventDefault(); setViewer(index) }
       }}>
         <div className="reel-images">
-        {photos.map((photo, i) => <button key={photo.id} ref={element => { planes.current[i] = element }} className={`reel-plane${i === index ? ' is-active' : ''}`} tabIndex={i === index ? 0 : -1} aria-label={`Open ${photo.title} fullscreen`} aria-hidden={i !== index} onClick={() => i === index ? setViewer(i) : goTo(i)}>
+        {photos.map((photo, i) => <button key={photo.id} ref={element => { planes.current[i] = element }} className={`reel-plane${i === index ? ' is-active' : ''}`} tabIndex={i === index ? 0 : -1} aria-label={t.photos.open(photo.title)} aria-hidden={i !== index} onClick={() => i === index ? setViewer(i) : goTo(i)}>
           {Math.abs(relativeIndex(i, index, photos.length)) <= 4 && <MediaImage eager={Math.abs(relativeIndex(i, index, photos.length)) < 2} src={photo.src} alt={photo.alt} width={photo.width} height={photo.height}/>}
         </button>)}
           <div className="reel-dissolve" aria-hidden="true"/>
           <div className="reel-dissolve reel-dissolve--bottom" aria-hidden="true"/>
         </div>
       </div>
-      <div className="reel-context"><span>Photography</span><p>{albums.find(item => item.id === current.albumId)?.title}</p><span>{current.demo ? 'Sample archive' : current.location}<br/>{current.year}</span></div>
+      <div className="reel-context"><span>{t.photos.heading}</span><p>{albums.find(item => item.id === current.albumId)?.title}</p><span>{current.demo ? t.photos.sampleArchive : current.location}<br/>{current.year}</span></div>
       <div className="reel-descriptions" aria-hidden="true">{photos.map((photo, i) => <div key={photo.id} className="reel-description" ref={element => { descriptions.current[i] = element }}><span>{albums.find(item => item.id === photo.albumId)?.title}</span><h2>{photo.title}</h2><p>{photo.description}</p></div>)}</div>
-      <div className="reel-readout"><span>Selected photograph</span><strong ref={count}>{String(index + 1).padStart(2, '0')}</strong><span>/ {String(photos.length).padStart(2, '0')}</span></div>
-      <div ref={bottom} className="reel-bottom"><p>Scroll to wander. Select to stay.</p><div className="reel-mobile-caption" aria-live="polite"><h2>{current.title}</h2><span>{[current.demo ? 'Sample photograph' : current.location, current.year].filter(Boolean).join(' / ')}</span></div><div className="gallery-arrows"><button className="icon-button" aria-label="Previous photo" onClick={() => move(-1)}><ArrowUp size={21}/></button><button className="icon-button" aria-label="Next photo" onClick={() => move(1)}><ArrowDown size={21}/></button></div></div>
-    </> : <div className="empty-state page-padding"><h2>Room for new moments.</h2><p>There are no photographs in this collection yet.</p></div>}
+      <div className="reel-readout"><span>{t.photos.selected}</span><strong ref={count}>{String(index + 1).padStart(2, '0')}</strong><span>/ {String(photos.length).padStart(2, '0')}</span></div>
+      <div ref={bottom} className="reel-bottom"><p>{t.photos.scrollHint}</p><div className="reel-mobile-caption" aria-live="polite"><h2>{current.title}</h2><span>{[current.demo ? t.photos.sample : current.location, current.year].filter(Boolean).join(' / ')}</span></div><div className="gallery-arrows"><button className="icon-button" aria-label={t.photos.previous} onClick={() => move(-1)}><ArrowUp size={21}/></button><button className="icon-button" aria-label={t.photos.next} onClick={() => move(1)}><ArrowDown size={21}/></button></div></div>
+    </> : <div className="empty-state page-padding"><h2>{t.photos.emptyTitle}</h2><p>{t.photos.emptyBody}</p></div>}
     {viewer !== null && <PhotoViewer photos={photos} index={viewer} returnFocus={surface} onClose={() => setViewer(null)} onIndex={next => { setViewer(next); goTo(next) }}/ >}
   </section>
 }
 
 export function Photography({ albums, photos }: { albums: Album[]; photos: Photo[] }) {
   const [view, setView] = useState<'reel' | 'strip'>('reel')
+  const t = useT()
   const [album, setAlbum] = useState('all')
   const root=useRef<HTMLDivElement>(null)
   const filterFocus=useRef<string|null>(null)
@@ -113,6 +116,6 @@ export function Photography({ albums, photos }: { albums: Album[]; photos: Photo
   useLayoutEffect(()=>{if(modeFocus.current){root.current?.querySelector<HTMLButtonElement>('[data-view-switch]')?.focus({preventScroll:true});modeFocus.current=false}},[view])
   const selectAlbum=(id:string)=>{if(id!==album){filterFocus.current=id;setAlbum(id)}}
   const selectView=(next:'strip'|'reel')=>{modeFocus.current=true;setView(next)}
-  return <div ref={root}>{view==='strip'?<><div className="strip-switch"><button data-view-switch className="underlined-link" onClick={()=>selectView('reel')}><ArrowLeft size={16}/> Perspective reel</button></div><PhotoStrip albums={albums} photos={photos}/></>:<PhotoReel key={album} albums={albums} photos={photos.filter(photo => album === 'all' || photo.albumId === album)} album={album} onAlbum={selectAlbum} onStrip={()=>selectView('strip')}/>}</div>
+  return <div ref={root}>{view==='strip'?<><div className="strip-switch"><button data-view-switch className="underlined-link" onClick={()=>selectView('reel')}><ArrowLeft size={16}/> {t.photos.perspective}</button></div><PhotoStrip albums={albums} photos={photos}/></>:<PhotoReel key={album} albums={albums} photos={photos.filter(photo => album === 'all' || photo.albumId === album)} album={album} onAlbum={selectAlbum} onStrip={()=>selectView('strip')}/>}</div>
 }
 

@@ -2,6 +2,7 @@ import { useLayoutEffect, useState, type CSSProperties } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ChevronDown, ChevronUp, X } from 'lucide-react';
 import { useAudio } from './AudioProvider';
+import { useT } from '../i18n';
 import { PlayerControls } from './PlayerControls';
 import { CoverArt } from './CoverArt';
 import { useDocumentClass } from '../hooks/useDocumentClass';
@@ -12,6 +13,7 @@ import './cassette.css';
 export function PersistentPlayer() {
   const { track, release, error, playing, close, duration, currentTime } = useAudio();
   const location = useLocation();
+  const t = useT();
   const [folded, setFolded] = useState(false);
   const shown = !!track && location.pathname !== '/music';
   const { player, bind } = useCassettePosition(shown, !!track);
@@ -29,8 +31,8 @@ export function PersistentPlayer() {
   if (!track || !shown) return null;
   const fraction = duration ? Math.min(1, currentTime / duration) : 0;
   return <div className="cassette-area">
-  <aside ref={player} className="persistent-player" aria-label="Persistent music player"
-    {...bind} tabIndex={0} aria-description="Drag to move or use the arrow keys. Shift moves faster. Home returns the player to the bottom."
+  <aside ref={player} className="persistent-player" aria-label={t.player.label}
+    {...bind} tabIndex={0} aria-description={t.player.description}
     aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight Home"
     data-folded={folded} data-playing={playing} style={{
       '--progress': `${fraction * 100}%`,
@@ -43,13 +45,13 @@ export function PersistentPlayer() {
       <div className="tape-head" />
     </div>
     <button type="button" className="tape-fold" aria-expanded={!folded}
-      aria-label={folded ? 'Expand player' : 'Minimize player'} onClick={() => setFolded(!folded)}>
+      aria-label={folded ? t.player.expand : t.player.minimize} onClick={() => setFolded(!folded)}>
       {folded ? <ChevronUp size={19} /> : <ChevronDown size={19} />}
     </button>
-    <Link to="/music" className="persistent-player-track" draggable={false} aria-label={`Open music archive: ${track.title}`}>
+    <Link to="/music" className="persistent-player-track" draggable={false} aria-label={t.player.openArchive(track.title)}>
       <strong>{track.title}</strong><small>{release?.artist || 'a.l.i.v.e'}{track.demo ? ' / demo audio' : ''}</small>
     </Link>
-    <div className="tape-face" aria-hidden="true" title="Drag to move">
+    <div className="tape-face" aria-hidden="true" title={t.player.drag}>
       <CoverArt src={release?.coverImage} width={44} height={44} className="player-cover" loading="eager" />
       <div className="tape-well">
         <span className="tape-reel" /><span className="tape-window" /><span className="tape-reel" />
@@ -57,7 +59,7 @@ export function PersistentPlayer() {
       <span className="tape-side">A</span>
     </div>
     <PlayerControls compact />
-    <button type="button" className="music-icon-button persistent-player-close" aria-label="Close player and stop audio" onClick={() => {
+    <button type="button" className="music-icon-button persistent-player-close" aria-label={t.player.close} onClick={() => {
       setFolded(false);
       close();
       const main = document.querySelector<HTMLElement>('main');
@@ -66,7 +68,7 @@ export function PersistentPlayer() {
         main.focus({ preventScroll: true });
       }
     }}><X aria-hidden="true" size={18} /></button>
-    {error && <p className="audio-error" role="alert">{error}</p>}
+    {error && <p className="audio-error" role="alert">{t.player.errors[error]}</p>}
   </aside>
   </div>;
 }

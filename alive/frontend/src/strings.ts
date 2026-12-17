@@ -1,0 +1,163 @@
+// Interface text in English and Russian. The Russian table must provide every
+// key of the English one (checked by the Strings type). The site renders
+// lowercase via CSS, so capitals here only matter for screen readers.
+
+const en = {
+  nav: { home: 'Home', photography: 'Photography', music: 'Music', about: 'About', contact: 'Contact' },
+  navigation: {
+    main: 'Main navigation', mobile: 'Mobile navigation', dialog: 'Navigation',
+    menu: 'menu', openMenu: 'Open menu', closeMenu: 'Close menu',
+    tagline: 'Moments seen. Sounds remembered.',
+    language: 'Language', switchTo: { en: 'Switch to English', ru: 'Switch to Russian' },
+  },
+  theme: { toLight: 'Switch to light theme', toDark: 'Switch to dark theme', light: 'Light theme', dark: 'Dark theme' },
+  app: {
+    skip: 'Skip to content', unavailable: 'The archive is unavailable. Please try again.',
+    pause: 'A quiet pause.', retry: 'Try again', opening: 'Opening the archive…',
+  },
+  intro: { label: 'Introducing a.l.i.v.e', ready: 'The archive is ready', opening: 'Opening the archive', skip: 'Skip intro' },
+  home: {
+    listeningTitle: ['Some moments', 'have a sound.'],
+    introduction: 'A space for the things I notice. Photographs, sounds, and the ordinary moments I want to keep.',
+    enterListening: 'Enter the listening room',
+    exploreRelease: (title: string) => `Explore ${title}`,
+  },
+  about: {
+    title: ['A way of', 'paying attention.'],
+    portraitAlt: 'Tamerlan holding a camera in a grainy reflection',
+    note: 'A photograph holds a place. A sound holds a time.',
+    body: 'I make photographs and music to spend a little longer with a moment. A change in the light. A sound from another room. Something ordinary that stays with you.',
+    bodySecondary: 'a.l.i.v.e is a place for those fragments. Some are finished. Some are still becoming. Together, they are a way of paying attention.',
+    keepInTouch: 'Keep in touch',
+  },
+  contact: {
+    title: ['Let’s keep', 'in touch.'],
+    lead: ['For a shared idea,', 'a collaboration,', 'or just a hello.'],
+    list: 'Contact Tamerlan',
+    email: (address: string) => `Email Tamerlan at ${address}`,
+    newTab: (label: string) => `${label} (opens in a new tab)`,
+  },
+  notFound: { title: ['A missing', 'fragment.'], back: 'Return to the archive', page: 'Page not found' },
+  media: { unavailable: 'Image unavailable' },
+  photos: {
+    title: 'Moments, held.', lead: 'A collection of things that asked me to stop.',
+    collection: 'Photography collection', all: 'All moments', horizontal: 'Horizontal view', perspective: 'Perspective reel',
+    reel: 'Photograph reel. Scroll, drag vertically, or use arrow keys.',
+    strip: 'Photographs. Use left and right arrow keys to browse.',
+    open: (title: string) => `Open ${title} fullscreen`,
+    total: (count: string) => `${count} photographs`,
+    heading: 'Photography', sampleArchive: 'Sample archive', sample: 'Sample photograph', selected: 'Selected photograph',
+    scrollHint: 'Scroll to wander. Select to stay.', dragHint: 'Drag to wander. Select to stay.',
+    previous: 'Previous photo', next: 'Next photo',
+    emptyTitle: 'Room for new moments.', emptyBody: 'There are no photographs in this collection yet.',
+    viewer: (title: string) => `Photograph: ${title}`, viewerBrand: 'a.l.i.v.e / photographs',
+    close: 'Close photograph', viewerPrevious: 'Previous photograph', viewerNext: 'Next photograph',
+  },
+  music: {
+    emptyTitle: 'Room for sound.', emptyBody: 'The music archive is quiet for now. New releases will appear here.',
+    title: 'Sound, held.', releases: 'Music releases',
+    disc: (title: string, type: string, year: number, position: number, total: number, active: boolean, playing: boolean) =>
+      `${title}, ${type}, ${year}. ${position} of ${total}. ${active ? 'Open release' : 'Select release'}.${playing ? ' Currently playing.' : ''}`,
+    pause: 'Pause', resume: 'Resume', listen: 'Listen', notes: 'Track notes',
+    previousRelease: 'Previous release', nextRelease: 'Next release',
+    artist: 'Artist', edition: 'Edition', duration: 'Duration', inProgress: 'In progress', demo: 'Demonstration recording',
+    details: 'Release details', all: 'All releases',
+    pauseRelease: 'Pause release', resumeRelease: 'Resume release', listenRelease: 'Listen to release',
+    playTrack: (playing: boolean, title: string) => `${playing ? 'Pause' : 'Play'} ${title}`,
+    notAvailable: 'Not available', noAudio: 'There is no audio in this release yet.',
+    playing: 'Playing', selected: 'Selected', demoSuffix: ' (demo)', index: 'Index',
+    openNext: (title: string) => `Open next release, ${title}`,
+    types: { Track: 'Track', Single: 'Single', EP: 'EP', Album: 'Album' } as Record<string, string>,
+  },
+  player: {
+    label: 'Persistent music player', expand: 'Expand player', minimize: 'Minimize player',
+    openArchive: (title: string) => `Open music archive: ${title}`, drag: 'Drag to move', close: 'Close player and stop audio',
+    previous: 'Previous track', next: 'Next track', pause: 'Pause audio', play: 'Play audio',
+    position: 'Audio position', positionValue: (current: string, total: string) => `${current} of ${total}`,
+    mute: 'Mute audio', unmute: 'Unmute audio', volume: 'Audio volume', volumeValue: (percent: number) => `${percent} percent`,
+    description: 'Drag to move or use the arrow keys. Shift moves faster. Home returns the player to the bottom.',
+    errors: { blocked: 'Playback was blocked. Press play to try again.', failed: 'This audio could not play. Try again or select another track.', missing: 'This audio file is unavailable. Try another track, or retry playback.' },
+  },
+}
+
+export type Strings = typeof en
+
+const ru: Strings = {
+  nav: { home: 'Главная', photography: 'Фотографии', music: 'Музыка', about: 'Обо мне', contact: 'Контакты' },
+  navigation: {
+    main: 'Основная навигация', mobile: 'Мобильная навигация', dialog: 'Навигация',
+    menu: 'меню', openMenu: 'Открыть меню', closeMenu: 'Закрыть меню',
+    tagline: 'Увиденные мгновения. Запомненные звуки.',
+    language: 'Язык', switchTo: { en: 'Переключить на английский', ru: 'Переключить на русский' },
+  },
+  theme: { toLight: 'Включить светлую тему', toDark: 'Включить тёмную тему', light: 'Светлая тема', dark: 'Тёмная тема' },
+  app: {
+    skip: 'Перейти к содержимому', unavailable: 'Архив сейчас недоступен. Попробуйте ещё раз.',
+    pause: 'Тихая пауза.', retry: 'Попробовать снова', opening: 'Открываю архив…',
+  },
+  intro: { label: 'Знакомство с a.l.i.v.e', ready: 'Архив готов', opening: 'Открываю архив', skip: 'Пропустить' },
+  home: {
+    listeningTitle: ['У некоторых мгновений', 'есть звук.'],
+    introduction: 'Место для того, что я замечаю. Фотографии, звуки и обычные мгновения, которые хочется сохранить.',
+    enterListening: 'Войти в комнату звука',
+    exploreRelease: title => `Открыть ${title}`,
+  },
+  about: {
+    title: ['Способ быть', 'внимательным.'],
+    portraitAlt: 'Тамерлан с камерой в зернистом отражении',
+    note: 'Фотография хранит место. Звук хранит время.',
+    body: 'Я фотографирую и пишу музыку, чтобы задержаться в мгновении чуть дольше. Перемена света. Звук из соседней комнаты. Что-то обычное, что остаётся с тобой.',
+    bodySecondary: 'a.l.i.v.e — место для этих фрагментов. Одни закончены. Другие ещё складываются. Вместе они — способ быть внимательным.',
+    keepInTouch: 'Будем на связи',
+  },
+  contact: {
+    title: ['Будем', 'на связи.'],
+    lead: ['Для общей идеи,', 'сотрудничества', 'или просто привета.'],
+    list: 'Связаться с Тамерланом',
+    email: address => `Написать Тамерлану на ${address}`,
+    newTab: label => `${label} (откроется в новой вкладке)`,
+  },
+  notFound: { title: ['Потерянный', 'фрагмент.'], back: 'Вернуться в архив', page: 'Страница не найдена' },
+  media: { unavailable: 'Изображение недоступно' },
+  photos: {
+    title: 'Удержанные мгновения.', lead: 'Собрание того, что заставило меня остановиться.',
+    collection: 'Коллекция фотографий', all: 'Все мгновения', horizontal: 'Горизонтальный вид', perspective: 'Перспективная лента',
+    reel: 'Лента фотографий. Прокручивайте, тяните по вертикали или используйте стрелки.',
+    strip: 'Фотографии. Листайте стрелками влево и вправо.',
+    open: title => `Открыть «${title}» на весь экран`,
+    total: count => `${count} фото`,
+    heading: 'Фотографии', sampleArchive: 'Демо-архив', sample: 'Демо-фотография', selected: 'Выбранная фотография',
+    scrollHint: 'Листайте, чтобы бродить. Выберите, чтобы остаться.', dragHint: 'Тяните, чтобы бродить. Выберите, чтобы остаться.',
+    previous: 'Предыдущее фото', next: 'Следующее фото',
+    emptyTitle: 'Место для новых мгновений.', emptyBody: 'В этой коллекции пока нет фотографий.',
+    viewer: title => `Фотография: ${title}`, viewerBrand: 'a.l.i.v.e / фотографии',
+    close: 'Закрыть фотографию', viewerPrevious: 'Предыдущая фотография', viewerNext: 'Следующая фотография',
+  },
+  music: {
+    emptyTitle: 'Место для звука.', emptyBody: 'Музыкальный архив пока молчит. Новые релизы появятся здесь.',
+    title: 'Удержанный звук.', releases: 'Музыкальные релизы',
+    disc: (title, type, year, position, total, active, playing) =>
+      `${title}, ${type}, ${year}. ${position} из ${total}. ${active ? 'Открыть релиз' : 'Выбрать релиз'}.${playing ? ' Сейчас играет.' : ''}`,
+    pause: 'Пауза', resume: 'Продолжить', listen: 'Слушать', notes: 'О треке',
+    previousRelease: 'Предыдущий релиз', nextRelease: 'Следующий релиз',
+    artist: 'Артист', edition: 'Издание', duration: 'Длительность', inProgress: 'В работе', demo: 'Демонстрационная запись',
+    details: 'О релизе', all: 'Все релизы',
+    pauseRelease: 'Поставить релиз на паузу', resumeRelease: 'Продолжить релиз', listenRelease: 'Слушать релиз',
+    playTrack: (playing, title) => `${playing ? 'Пауза' : 'Слушать'}: ${title}`,
+    notAvailable: 'Недоступно', noAudio: 'В этом релизе пока нет аудио.',
+    playing: 'Играет', selected: 'Выбрано', demoSuffix: ' (демо)', index: 'Список',
+    openNext: title => `Открыть следующий релиз: ${title}`,
+    types: { Track: 'Трек', Single: 'Сингл', EP: 'EP', Album: 'Альбом' },
+  },
+  player: {
+    label: 'Музыкальный плеер', expand: 'Развернуть плеер', minimize: 'Свернуть плеер',
+    openArchive: title => `Открыть музыкальный архив: ${title}`, drag: 'Перетащите, чтобы переместить', close: 'Закрыть плеер и остановить звук',
+    previous: 'Предыдущий трек', next: 'Следующий трек', pause: 'Пауза', play: 'Воспроизвести',
+    position: 'Позиция воспроизведения', positionValue: (current, total) => `${current} из ${total}`,
+    mute: 'Выключить звук', unmute: 'Включить звук', volume: 'Громкость', volumeValue: percent => `${percent} %`,
+    description: 'Перетащите или используйте стрелки. С Shift — быстрее. Home возвращает плеер вниз.',
+    errors: { blocked: 'Воспроизведение заблокировано. Нажмите play, чтобы попробовать снова.', failed: 'Не удалось воспроизвести запись. Попробуйте снова или выберите другой трек.', missing: 'Аудиофайл недоступен. Выберите другой трек или повторите попытку.' },
+  },
+}
+
+export const strings = { en, ru }

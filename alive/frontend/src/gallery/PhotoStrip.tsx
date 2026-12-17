@@ -3,11 +3,13 @@ import { ArrowLeft, ArrowRight } from 'lucide-react'
 import type { Album, Photo } from '../types'
 import { useReducedMotion } from '../hooks/useReducedMotion'
 import { MediaImage } from '../components/MediaImage'
+import { useT } from '../i18n'
 import { boundedIndex, nearestCenter } from './navigation'
 import { PhotoViewer } from './PhotoViewer'
 
 export function PhotoStrip({ albums, photos }: { albums: Album[]; photos: Photo[] }) {
   const [album, setAlbum] = useState('all')
+  const t = useT()
   const [active, setActive] = useState(0)
   const [viewer, setViewer] = useState<number | null>(null)
   const rail = useRef<HTMLDivElement>(null)
@@ -43,9 +45,9 @@ export function PhotoStrip({ albums, photos }: { albums: Album[]; photos: Photo[
     momentum.current = requestAnimationFrame(tick)
   }
   return <div className="photography-page">
-    <div className="archive-heading page-padding"><div><h1 className="display-heading" tabIndex={-1}>Moments, held.</h1><p>A collection of things that asked me to stop.</p></div><span className="archive-total">{String(photos.length).padStart(2, '0')} photographs</span></div>
-    <div className="album-bar page-padding" role="group" aria-label="Photography collection"><button aria-pressed={album === 'all'} onClick={() => { setAlbum('all'); setActive(0); rail.current?.scrollTo(0, 0) }}>All moments</button>{albums.map(item => <button aria-pressed={album === item.id} key={item.id} onClick={() => { setAlbum(item.id); setActive(0); rail.current?.scrollTo(0, 0) }}>{item.title}</button>)}</div>
-    {collection.length ? <><div className="photo-rail" key={album} ref={rail} tabIndex={0} role="region" aria-roledescription="carousel" aria-label="Photographs. Use left and right arrow keys to browse." onKeyDown={event => { if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') { event.preventDefault(); go(active + (event.key === 'ArrowRight' ? 1 : -1)) } }} onScroll={() => {
+    <div className="archive-heading page-padding"><div><h1 className="display-heading" tabIndex={-1}>{t.photos.title}</h1><p>{t.photos.lead}</p></div><span className="archive-total">{t.photos.total(String(photos.length).padStart(2, '0'))}</span></div>
+    <div className="album-bar page-padding" role="group" aria-label={t.photos.collection}><button aria-pressed={album === 'all'} onClick={() => { setAlbum('all'); setActive(0); rail.current?.scrollTo(0, 0) }}>{t.photos.all}</button>{albums.map(item => <button aria-pressed={album === item.id} key={item.id} onClick={() => { setAlbum(item.id); setActive(0); rail.current?.scrollTo(0, 0) }}>{item.title}</button>)}</div>
+    {collection.length ? <><div className="photo-rail" key={album} ref={rail} tabIndex={0} role="region" aria-roledescription="carousel" aria-label={t.photos.strip} onKeyDown={event => { if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') { event.preventDefault(); go(active + (event.key === 'ArrowRight' ? 1 : -1)) } }} onScroll={() => {
       const el = rail.current
       if (el) setActive(nearestCenter(Array.from(el.children).map(child => (child as HTMLElement).offsetLeft + (child as HTMLElement).offsetWidth / 2), el.scrollLeft + el.clientWidth / 2))
     }} onPointerDown={event => {
@@ -63,8 +65,8 @@ export function PhotoStrip({ albums, photos }: { albums: Album[]; photos: Photo[
       drag.current.lastX = event.clientX; drag.current.time = now
       event.currentTarget.scrollLeft = drag.current.start - delta
     }} onPointerUp={finishDrag} onPointerCancel={finishDrag} onPointerLeave={() => { if (!drag.current.moved) finishDrag() }} onClickCapture={event => { if (drag.current.moved) { event.preventDefault(); event.stopPropagation(); drag.current.moved = false } }}>
-      {collection.map((photo, index) => <figure className={`photo-slide ${index === active ? 'is-active' : ''}`} key={photo.id} style={{ aspectRatio: `${photo.width} / ${photo.height}` }}><button aria-label={`Open ${photo.title} fullscreen`} onClick={() => { setActive(index); setViewer(index) }}><MediaImage src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} eager={index < 2}/></button></figure>)}
-    </div><div className="gallery-details page-padding"><div aria-live="polite"><h2>{current?.title}</h2><p>{[current?.demo ? 'Sample photograph' : current?.location, current?.year].filter(Boolean).join(' / ')}</p></div><span className="gallery-hint">Drag to wander. Select to stay.</span><div className="gallery-arrows"><button className="icon-button" aria-label="Previous photo" disabled={active === 0} onClick={() => go(active - 1)}><ArrowLeft size={22}/></button><span>{String(active + 1).padStart(2, '0')} / {String(collection.length).padStart(2, '0')}</span><button className="icon-button" aria-label="Next photo" disabled={active === collection.length - 1} onClick={() => go(active + 1)}><ArrowRight size={22}/></button></div></div></> : <div className="empty-state page-padding"><h2>Room for new moments.</h2><p>There are no photographs in this collection yet.</p></div>}
+      {collection.map((photo, index) => <figure className={`photo-slide ${index === active ? 'is-active' : ''}`} key={photo.id} style={{ aspectRatio: `${photo.width} / ${photo.height}` }}><button aria-label={t.photos.open(photo.title)} onClick={() => { setActive(index); setViewer(index) }}><MediaImage src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} eager={index < 2}/></button></figure>)}
+    </div><div className="gallery-details page-padding"><div aria-live="polite"><h2>{current?.title}</h2><p>{[current?.demo ? t.photos.sample : current?.location, current?.year].filter(Boolean).join(' / ')}</p></div><span className="gallery-hint">{t.photos.dragHint}</span><div className="gallery-arrows"><button className="icon-button" aria-label={t.photos.previous} disabled={active === 0} onClick={() => go(active - 1)}><ArrowLeft size={22}/></button><span>{String(active + 1).padStart(2, '0')} / {String(collection.length).padStart(2, '0')}</span><button className="icon-button" aria-label={t.photos.next} disabled={active === collection.length - 1} onClick={() => go(active + 1)}><ArrowRight size={22}/></button></div></div></> : <div className="empty-state page-padding"><h2>{t.photos.emptyTitle}</h2><p>{t.photos.emptyBody}</p></div>}
     {viewer !== null && <PhotoViewer photos={collection} index={viewer} onIndex={index => { setViewer(index); go(index) }} onClose={() => setViewer(null)}/>}
   </div>
 }

@@ -92,7 +92,7 @@ describe('persistent audio ownership', () => {
     fireEvent.click(screen.getByText('Seek'));
     expect(media.currentTime).toBe(30);
     act(() => { media.dispatchEvent(new Event('error')); });
-    expect(screen.getByTestId('error').textContent).toContain('unavailable');
+    expect(screen.getByTestId('error').textContent).toBe('missing');
     expect(screen.getByTestId('state').textContent).toBe('paused');
     view.unmount();
     expect(media.paused).toBe(true);

@@ -1,5 +1,6 @@
 import type { Release, Track } from '../types'
 import { formatTime } from './AudioProvider'
+import { useT } from '../i18n'
 
 export function releaseTracks(release: Release, tracks: Track[]) {
   return release.trackIds
@@ -16,13 +17,14 @@ export function ReleaseTitle({ title }: { title: string }) {
 
 export function ReleaseInfo({ item, tracks }: { item: Release; tracks: Track[] }) {
   const available = tracks.some(track => track.audioUrl)
+  const t = useT()
   const duration = formatTime(tracks.reduce((sum, track) => sum + track.duration, 0))
   return <>
     <dl className="release-data">
-      <div><dt>Artist</dt><dd>{item.artist}</dd></div>
-      <div><dt>Edition</dt><dd>{item.year} / {item.type}</dd></div>
-      <div><dt>Duration</dt><dd>{available ? duration : 'In progress'}</dd></div>
+      <div><dt>{t.music.artist}</dt><dd>{item.artist}</dd></div>
+      <div><dt>{t.music.edition}</dt><dd>{item.year} / {item.type}</dd></div>
+      <div><dt>{t.music.duration}</dt><dd>{available ? duration : t.music.inProgress}</dd></div>
     </dl>
-    {(item.demo || tracks.some(track => track.demo)) && <span className="release-demo">Demonstration recording</span>}
+    {(item.demo || tracks.some(track => track.demo)) && <span className="release-demo">{t.music.demo}</span>}
   </>
 }

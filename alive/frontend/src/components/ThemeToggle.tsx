@@ -2,12 +2,14 @@ import { useSyncExternalStore, type MouseEvent } from 'react'
 import { flushSync } from 'react-dom'
 import { Moon, Sun } from 'lucide-react'
 import { currentTheme, setTheme, subscribeTheme, type Theme } from '../theme'
+import { useT } from '../i18n'
 
 type ViewTransitionDocument = Document & { startViewTransition?: (update: () => void) => { finished: Promise<void> } }
 
 export function useThemeToggle(effect: 'circle' | 'sky' = 'circle') {
   const theme = useSyncExternalStore(subscribeTheme, currentTheme, () => 'light' as Theme)
   const dark = theme === 'dark'
+  const t = useT()
 
   const toggle = (event: MouseEvent<HTMLElement>) => {
     const next: Theme = dark ? 'light' : 'dark'
@@ -29,13 +31,14 @@ export function useThemeToggle(effect: 'circle' | 'sky' = 'circle') {
     void transition.finished.finally(() => { delete rootElement.dataset.themeTransition })
   }
 
-  return { dark, toggle, label: dark ? 'Switch to light theme' : 'Switch to dark theme' }
+  return { dark, toggle, label: dark ? t.theme.toLight : t.theme.toDark }
 }
 
 export function ThemeToggle({ className = '' }: { className?: string }) {
   const { dark, toggle, label } = useThemeToggle()
+  const t = useT()
   return <button type="button" className={`theme-toggle ${className}`} onClick={toggle}
-    aria-label={label} title={dark ? 'Light theme' : 'Dark theme'}>
+    aria-label={label} title={dark ? t.theme.light : t.theme.dark}>
     <Sun className="theme-icon theme-icon--sun" size={18} strokeWidth={1.6} aria-hidden="true"/>
     <Moon className="theme-icon theme-icon--moon" size={17} strokeWidth={1.6} aria-hidden="true"/>
   </button>

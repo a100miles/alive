@@ -3,9 +3,11 @@ import gsap from 'gsap'
 import { useReducedMotion } from '../hooks/useReducedMotion'
 import { useDocumentClass } from '../hooks/useDocumentClass'
 import { FilmGrain } from './FilmGrain'
+import { useT } from '../i18n'
 
 export function Intro({ ready, image }: { ready: boolean; image?: string }) {
   const reduced = useReducedMotion()
+  const t = useT()
   const [visible,setVisible]=useState(()=>!sessionStorage.getItem('alive-intro-seen')&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches)
   const [assetReady,setAssetReady]=useState(false)
   const panel=useRef<HTMLDialogElement>(null)
@@ -53,10 +55,10 @@ export function Intro({ ready, image }: { ready: boolean; image?: string }) {
     return()=>clearTimeout(timer)
   },[visible,ready,image,assetReady,reduced,finish])
   if(!visible||reduced)return null
-  return <dialog ref={panel} className="intro intro--reconstructed" aria-label="Introducing a.l.i.v.e" onCancel={event=>{event.preventDefault();finish(true)}}>
+  return <dialog ref={panel} className="intro intro--reconstructed" aria-label={t.intro.label} onCancel={event=>{event.preventDefault();finish(true)}}>
     <div ref={dark} className="intro-black"/>
     <div ref={paper} className="intro-paper"><div className="intro-center"><div className="intro-word">a.l.i.v.e</div><p>actual life,</p></div></div>
-    <div className="intro-controls"><span role="status">{ready&&assetReady?'The archive is ready':'Opening the archive'}</span><button className="text-button" onClick={()=>finish(true)}>Skip intro</button></div>
+    <div className="intro-controls"><span role="status">{ready&&assetReady?t.intro.ready:t.intro.opening}</span><button className="text-button" onClick={()=>finish(true)}>{t.intro.skip}</button></div>
     {/* The modal intro sits in the top layer, above the page grain, so it carries its own. */}
     <FilmGrain className="intro-grain"/>
   </dialog>

@@ -1,6 +1,8 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { Release, Track } from '../types';
 
+export type AudioError = 'blocked' | 'failed' | 'missing';
+
 interface AudioContextValue {
   choose: (trackId: string) => void;
   toggle: () => void;
@@ -14,7 +16,8 @@ interface AudioContextValue {
   release: Release | undefined;
   playing: boolean;
   loading: boolean;
-  error: string;
+  /** Why playback failed, if it did; interface text maps it per language. */
+  error: AudioError | '';
   currentTime: number;
   duration: number;
   volume: number;
@@ -35,7 +38,7 @@ export function AudioProvider({ children, releases, tracks }: { children: ReactN
   const [selected, setSelected] = useState<string>();
   const [playing, setPlaying] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState('');
+  const [error, setError] = useState<AudioError | ''>('');
   const [currentTime, setCurrentTime] = useState(0);
   const [mediaDuration, setMediaDuration] = useState(0);
   const [volume, updateVolume] = useState(0.8);
@@ -58,7 +61,7 @@ export function AudioProvider({ children, releases, tracks }: { children: ReactN
       setPlaying(false);
       setLoading(false);
       const blocked = reason instanceof DOMException && reason.name === 'NotAllowedError';
-      setError(blocked ? 'Playback was blocked. Press play to try again.' : 'This audio could not play. Try again or select another track.');
+      setError(blocked ? 'blocked' : 'failed');
     });
   }, [invalidatePlay]);
 
@@ -115,7 +118,7 @@ export function AudioProvider({ children, releases, tracks }: { children: ReactN
       invalidatePlay();
       setPlaying(false);
       setLoading(false);
-      setError('This audio file is unavailable. Try another track, or retry playback.');
+      setError('missing');
     };
     const onEnded = () => {
       const queue = playlistRef.current;

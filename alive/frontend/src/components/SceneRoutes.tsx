@@ -7,14 +7,16 @@ import { aperturePath, motion } from '../motion/referenceMotion'
 import { useScrollReveal } from '../hooks/useScrollReveal'
 import { DiscNavigation } from '../motion/discNavigation'
 import { createDiscFlight } from '../motion/discFlight'
+import { useT } from '../i18n'
 
-const titles: Record<string,string> = { '/':'actual life,','/photography':'Photography','/music':'Music','/about':'About','/contact':'Contact' }
+const titleKeys: Record<string,'photography'|'music'|'about'|'contact'> = { '/photography':'photography','/music':'music','/about':'about','/contact':'contact' }
 gsap.registerPlugin(CustomEase)
 CustomEase.create('archive-aperture', '.4,0,.18,1')
 export function SceneRoutes({ children }: { children: ReactNode }) {
   const location = useLocation()
   const navigate = useNavigate()
   const reduced = useReducedMotion()
+  const t = useT()
   const [scene, setScene] = useState(location)
   const [incoming, setIncoming] = useState<Location | null>(null)
   const [departing, setDeparting] = useState(false)
@@ -71,10 +73,13 @@ export function SceneRoutes({ children }: { children: ReactNode }) {
   },[incoming])
   useLayoutEffect(() => {
     if (flight.current && scene.pathname === '/music') { flight.current.dispose(); flight.current = null }
-    document.title=`a.l.i.v.e — ${titles[scene.pathname] ?? 'Page not found'}`
     window.scrollTo({top:positions.current.get(scene.key) ?? 0,behavior:'instant'})
     if(scene.key!=='default')content.current?.querySelector<HTMLElement>('h1')?.focus({preventScroll:true})
   },[scene])
+  useEffect(() => {
+    const key = titleKeys[scene.pathname]
+    document.title=`a.l.i.v.e — ${scene.pathname === '/' ? 'actual life,' : key ? t.nav[key] : t.notFound.page}`
+  },[scene.pathname, t])
   return <DiscNavigation.Provider value={openDisc}>
     <main id="main-content" ref={content} inert={!!incoming || departing} className={incoming ? 'scene-transitioning' : undefined}><Routes location={scene}>{children}</Routes></main>
     {incoming && <>

@@ -2,6 +2,7 @@ import { memo, useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
 import type { Release } from '../types'
 import { CoverArt } from './CoverArt'
+import { useT } from '../i18n'
 import './disc-contour.css'
 import './disc.css'
 
@@ -10,13 +11,14 @@ export const Disc = memo(function Disc({ item, eager, playing = false }: {
   eager: boolean
   playing?: boolean
 }) {
+  const t = useT()
   return <span className="disc-plane" aria-hidden="true">
     <span className="disc-object" data-print={item.id}>
       <CoverArt className="disc-art" src={item.coverImage} loading={eager ? 'eager' : 'lazy'} />
       <span className="disc-print"><span>{item.title}</span></span>
       <span className="disc-finish" />
       <span className="disc-hub" />
-      {playing && <span className="disc-play-state">Playing</span>}
+      {playing && <span className="disc-play-state">{t.music.playing}</span>}
     </span>
     <svg className="disc-hover-contour" viewBox="0 0 200 200">
       <path pathLength="1" d="M13 143 Q6 131 5 112 T7 78 C9 66 18 55 24 44 S47 21 56 17 C69 11 90 5 102 5 Q122 5 138 13 C146 18 153 19 162 28 S182 49 186 60 C192 78 198 92 195 106 S191 132 185 144 C177 159 160 176 147 182 Q120 196 101 196 T62 188 C46 180 28 167 20 155 Z" />

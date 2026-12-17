@@ -5,35 +5,55 @@
       "title": "Blue hour",
       "description": "Blue light, night skies and blurred architectural forms.",
       "year": 2025,
-      "coverImage": "/media/collections/2025/blue-hour/cold-flame.jpg"
+      "coverImage": "/media/collections/2025/blue-hour/cold-flame.jpg",
+      "ru": {
+        "title": "Синий час",
+        "description": "Синий свет, ночное небо и размытые архитектурные формы."
+      }
     },
     {
       "id": "motion-in-frames",
       "title": "Motion in frames",
       "description": "Passing facades, branching trees and quiet paths held in vertical frames.",
       "year": 2025,
-      "coverImage": "/media/collections/2025/motion-in-frames/cobalt-courtyard.jpg"
+      "coverImage": "/media/collections/2025/motion-in-frames/cobalt-courtyard.jpg",
+      "ru": {
+        "title": "Движение в кадрах",
+        "description": "Проплывающие фасады, ветвистые деревья и тихие тропинки в вертикальных кадрах."
+      }
     },
     {
       "id": "summer-2025",
       "title": "Summer 2025",
       "description": "Light trails, domestic spaces, woodland and open landscapes from the 2025 collection.",
       "year": 2025,
-      "coverImage": "/media/collections/2025/summer-2025/electric-drift.jpg"
+      "coverImage": "/media/collections/2025/summer-2025/electric-drift.jpg",
+      "ru": {
+        "title": "Лето 2025",
+        "description": "Световые следы, домашние пространства, лес и открытые пейзажи из коллекции 2025 года."
+      }
     },
     {
       "id": "arrakis",
       "title": "Arrakis",
       "description": "Weathered rock, canyon passages and figures within an expansive dry landscape.",
       "year": 2026,
-      "coverImage": "/media/collections/2026/arrakis/between-stone-walls.jpg"
+      "coverImage": "/media/collections/2026/arrakis/between-stone-walls.jpg",
+      "ru": {
+        "title": "Арракис",
+        "description": "Выветренные скалы, каньонные проходы и фигуры посреди бескрайнего сухого пейзажа."
+      }
     },
     {
       "id": "summer-2026",
       "title": "Summer 2026",
       "description": "Sea, mountain and travel photographs, including layered collage studies.",
       "year": 2026,
-      "coverImage": "/media/collections/2026/summer-2026/grazing-rearranged.jpg"
+      "coverImage": "/media/collections/2026/summer-2026/grazing-rearranged.jpg",
+      "ru": {
+        "title": "Лето 2026",
+        "description": "Море, горы и снимки из поездок, включая многослойные коллажные этюды."
+      }
     }
   ],
   "photos": [
@@ -52,7 +72,11 @@
       "tags": [
         "blue hour"
       ],
-      "demo": false
+      "demo": false,
+      "ru": {
+        "title": "Холодное пламя",
+        "description": "Бело-голубое пламя вьётся над тёмным поленом на чёрном фоне."
+      }
     },
     {
       "id": "reach-for-the-stars",
@@ -69,7 +93,11 @@
       "tags": [
         "blue hour"
       ],
-      "demo": false
+      "demo": false,
+      "ru": {
+        "title": "Дотянуться до звёзд",
+        "description": "Протянутая рука тёмным силуэтом выделяется на глубоком синем небе, усыпанном звёздами."
+      }
     },
     {
       "id": "blue-impressions",
@@ -86,7 +114,11 @@
       "tags": [
         "blue hour"
       ],
-      "demo": false
+      "demo": false,
+      "ru": {
+        "title": "Синие впечатления",
+        "description": "Наложенные друг на друга синие архитектурные формы растворяются в мягких вертикальных полосах и размытых прямоугольниках."
+      }
     },
     {
       "id": "tilted-light",
@@ -103,7 +135,11 @@
       "tags": [
         "blue hour"
       ],
-      "demo": false
+      "demo": false,
+      "ru": {
+        "title": "Наклонный свет",
+        "description": "Светлые линии конструкций по диагонали прорезают синие тени в размытом движением архитектурном этюде."
+      }
     },
     {
       "id": "leaves-after-dark",
@@ -120,7 +156,11 @@
       "tags": [
         "blue hour"
       ],
-      "demo": false
+      "demo": false,
+      "ru": {
+        "title": "Листья после заката",
+        "description": "Лиственная крона ловит холодный бело-голубой свет на фоне почти чёрного неба."
+      }
     },
     {
       "id": "cobalt-courtyard",
@@ -137,7 +177,11 @@
       "tags": [
         "motion in frames"
       ],
-      "demo": false
+      "demo": false,
+      "ru": {
+        "title": "Кобальтовый двор",
+        "description": "Взгляд вверх в синем дворе: стеклянная крыша, маленькое окно и тёмный прямоугольный проём."
+      }
     },
     {
       "id": "night-branches",
@@ -154,7 +198,11 @@
       "tags": [
         "motion in frames"
       ],
-      "demo": false
+      "demo": false,
+      "ru": {
+        "title": "Ночные ветви",
+        "description": "Ветвистое дерево проступает из темноты: светлые ветви и тёплые отблески вдоль ствола."
+      }
     },
     {
       "id": "through-the-trees",
@@ -171,7 +219,11 @@
       "tags": [
         "motion in frames"
       ],
-      "demo": false
+      "demo": false,
+      "ru": {
+        "title": "Сквозь деревья",
+        "description": "Песчаная тропинка ведёт между высокими деревьями к светлому просвету на опушке леса."
+      }
     },
     {
       "id": "passing-facade",
@@ -188,7 +240,11 @@
       "tags": [
         "motion in frames"
       ],
-      "demo": false
+      "demo": false,
+      "ru": {
+        "title": "Проплывающий фасад",
+        "description": "Изогнутый край здания растягивается в размытые синие и красные полосы на фоне бледного вечернего неба."
+      }
     },
     {
       "id": "pasture-pause",
@@ -205,7 +261,11 @@
       "tags": [
         "motion in frames"
       ],
-      "demo": false
+      "demo": false,
+      "ru": {
+        "title": "Пауза на пастбище",
+        "description": "Тонкое лиственное дерево стоит у столбиков забора, а за ним на зелёном поле пасётся корова."
+      }
     },
     {
       "id": "electric-drift",
@@ -222,7 +282,11 @@
       "tags": [
         "summer 2025"
       ],
-      "demo": false
+      "demo": false,
+      "ru": {
+        "title": "Электрический дрейф",
+        "description": "Пурпурные и синие световые следы пересекаются в темноте, превращая освещённые формы в свободные горизонтальные ленты."
+      }
     },
     {
       "id": "roof-beneath-the-stars",
@@ -239,7 +303,11 @@
       "tags": [
         "summer 2025"
       ],
-      "demo": false
+      "demo": false,
+      "ru": {
+        "title": "Крыша под звёздами",
+        "description": "Скошенный край крыши из профнастила врезается в тёмное небо, усеянное мелкими звёздами."
+      }
     },
     {
       "id": "the-overgrown-doorway",
@@ -256,7 +324,11 @@
       "tags": [
         "summer 2025"
       ],
-      "demo": false
+      "demo": false,
+      "ru": {
+        "title": "Заросший дверной проём",
+        "description": "Зелёная листва обрамляет выцветшую светлую стену и синюю дверь, а внизу поднимается высокая трава."
+      }
     },
     {
       "id": "threads-of-light",
@@ -273,7 +345,11 @@
       "tags": [
         "summer 2025"
       ],
-      "demo": false
+      "demo": false,
+      "ru": {
+        "title": "Нити света",
+        "description": "Длинные дрожащие золотые световые следы спускаются над тёплой деревянной поверхностью."
+      }
     },
     {
       "id": "lines-across-the-sky",
@@ -290,7 +366,11 @@
       "tags": [
         "summer 2025"
       ],
-      "demo": false
+      "demo": false,
+      "ru": {
+        "title": "Линии через небо",
+        "description": "Стальная опора ЛЭП поднимается под фактурными облаками, а провода тянутся через весь кадр."
+      }
     },
     {
       "id": "dusk-written-in-light",
@@ -307,7 +387,11 @@
       "tags": [
         "summer 2025"
       ],
-      "demo": false
+      "demo": false,
+      "ru": {
+        "title": "Сумерки, написанные светом",
+        "description": "Оранжевые петли световых следов висят перед размытыми фиолетово-синими сумерками."
+      }
     },
     {
       "id": "the-kitchen-beyond",
@@ -324,7 +408,11 @@
       "tags": [
         "summer 2025"
       ],
-      "demo": false
+      "demo": false,
+      "ru": {
+        "title": "Кухня за дверью",
+        "description": "Тёмный дверной проём обрамляет тепло освещённую кухню, а слева на стену падает узкая полоска солнца."
+      }
     },
     {
       "id": "a-sliver-of-moon",
@@ -341,7 +429,11 @@
       "tags": [
         "summer 2025"
       ],
-      "demo": false
+      "demo": false,
+      "ru": {
+        "title": "Тонкий серп луны",
+        "description": "Яркий полумесяц одиноко висит посреди широкого чёрного поля."
+      }
     },
     {
       "id": "warmth-in-the-pines",
@@ -358,7 +450,11 @@
       "tags": [
         "summer 2025"
       ],
-      "demo": false
+      "demo": false,
+      "ru": {
+        "title": "Тепло среди сосен",
+        "description": "Низкий тёплый свет касается сосновых стволов и лесного подлеска под бледным небом."
+      }
     },
     {
       "id": "low-hill-passing-fields",
@@ -375,7 +471,11 @@
       "tags": [
         "summer 2025"
       ],
-      "demo": false
+      "demo": false,
+      "ru": {
+        "title": "Низкий холм, проплывающие поля",
+        "description": "Округлый светлый холм поднимается за зелёными полями и размытыми придорожными кустами, его пересекают тонкие провода."
+      }
     },
     {
       "id": "balcony-in-late-light",
@@ -392,7 +492,11 @@
       "tags": [
         "summer 2025"
       ],
-      "demo": false
+      "demo": false,
+      "ru": {
+        "title": "Балкон в позднем свете",
+        "description": "Пятнистый солнечный свет ложится на узорчатый кованый балкон и фактурный фасад из красного кирпича за ним."
+      }
     },
     {
       "id": "water-through-leaves",
@@ -409,7 +513,11 @@
       "tags": [
         "summer 2025"
       ],
-      "demo": false
+      "demo": false,
+      "ru": {
+        "title": "Вода сквозь листву",
+        "description": "Ствол дерева и лиственные ветви обрамляют взгляд вниз, на рябь синей воды."
+      }
     },
     {
       "id": "red-brick-red-leaves",
@@ -426,7 +534,11 @@
       "tags": [
         "summer 2025"
       ],
-      "demo": false
+      "demo": false,
+      "ru": {
+        "title": "Красный кирпич, красные листья",
+        "description": "Декоративная кладка, тёмные окна и кованый балкон под веткой дерева с красной листвой."
+      }
     },
     {
       "id": "between-the-fingers",
@@ -443,7 +555,11 @@
       "tags": [
         "summer 2025"
       ],
-      "demo": false
+      "demo": false,
+      "ru": {
+        "title": "Между пальцами",
+        "description": "Раскрытая ладонь тянется к бледному небу, и яркое солнце вспыхивает между пальцами."
+      }
     },
     {
       "id": "a-quiet-crossing",
@@ -460,7 +576,11 @@
       "tags": [
         "summer 2025"
       ],
-      "demo": false
+      "demo": false,
+      "ru": {
+        "title": "Тихая переправа",
+        "description": "Одинокий гребец пересекает спокойную воду под тёмным хребтом, окружённый розовым, фиолетовым и бледным отражённым светом."
+      }
     },
     {
       "id": "the-red-track",
@@ -477,7 +597,11 @@
       "tags": [
         "summer 2025"
       ],
-      "demo": false
+      "demo": false,
+      "ru": {
+        "title": "Красная колея",
+        "description": "Узкая двухколейная дорога идёт вдоль деревьев через поле в глубоких красных тонах."
+      }
     },
     {
       "id": "an-opening-in-the-clouds",
@@ -494,7 +618,11 @@
       "tags": [
         "summer 2025"
       ],
-      "demo": false
+      "demo": false,
+      "ru": {
+        "title": "Просвет в облаках",
+        "description": "Солнечный свет пробивается сквозь разрыв между тёмно-синими облаками и высвечивает их серебристые края."
+      }
     },
     {
       "id": "branches-on-cream",
@@ -511,7 +639,11 @@
       "tags": [
         "summer 2025"
       ],
-      "demo": false
+      "demo": false,
+      "ru": {
+        "title": "Ветви на кремовом",
+        "description": "Голая извилистая крона раскинулась на тёплом кремовом небе."
+      }
     },
     {
       "id": "lines-across-the-plain",
@@ -528,7 +660,11 @@
       "tags": [
         "summer 2025"
       ],
-      "demo": false
+      "demo": false,
+      "ru": {
+        "title": "Линии через равнину",
+        "description": "Столбы и провода пересекают широкое золотое поле под мягко затянутым облаками небом."
+      }
     },
     {
       "id": "between-stone-walls",
@@ -545,7 +681,11 @@
       "tags": [
         "arrakis"
       ],
-      "demo": false
+      "demo": false,
+      "ru": {
+        "title": "Между каменных стен",
+        "description": "Узкий проход изгибается между высокими ржаво-рыжими скальными стенами, а в тени лежит большой угловатый валун."
+      }
     },
     {
       "id": "weathered-towers",
@@ -562,7 +702,11 @@
       "tags": [
         "arrakis"
       ],
-      "demo": false
+      "demo": false,
+      "ru": {
+        "title": "Выветренные башни",
+        "description": "Размытые оранжевые скальные башни поднимаются вокруг песчаного склона под облачным небом."
+      }
     },
     {
       "id": "small-lookout",
@@ -579,7 +723,11 @@
       "tags": [
         "arrakis"
       ],
-      "demo": false
+      "demo": false,
+      "ru": {
+        "title": "Маленький дозорный",
+        "description": "Небольшой грызун выглядывает из-за гравийного гребня на фоне мягко размытых коричневых склонов каньона."
+      }
     },
     {
       "id": "edge-of-the-plateau",
@@ -596,7 +744,11 @@
       "tags": [
         "arrakis"
       ],
-      "demo": false
+      "demo": false,
+      "ru": {
+        "title": "Край плато",
+        "description": "Крутой тёмный овраг врезается в ровное голое плато под широким бледным небом."
+      }
     },
     {
       "id": "fold-in-the-earth",
@@ -613,7 +765,11 @@
       "tags": [
         "arrakis"
       ],
-      "demo": false
+      "demo": false,
+      "ru": {
+        "title": "Складка земли",
+        "description": "Затенённая промоина прорезает слоистую коричневую местность под полосатой стеной каньона."
+      }
     },
     {
       "id": "the-canyon-passage",
@@ -630,7 +786,11 @@
       "tags": [
         "arrakis"
       ],
-      "demo": false
+      "demo": false,
+      "ru": {
+        "title": "Проход через каньон",
+        "description": "Извилистая светлая тропа и крошечные путники показывают масштаб высоких слоистых оранжевых стен каньона."
+      }
     },
     {
       "id": "figure-on-the-ridge",
@@ -647,7 +807,11 @@
       "tags": [
         "arrakis"
       ],
-      "demo": false
+      "demo": false,
+      "ru": {
+        "title": "Фигура на гребне",
+        "description": "Одинокая фигура стоит на покатом гребне рядом с неровной скалой под пасмурным небом."
+      }
     },
     {
       "id": "dust-veiled-mountains",
@@ -664,7 +828,11 @@
       "tags": [
         "arrakis"
       ],
-      "demo": false
+      "demo": false,
+      "ru": {
+        "title": "Горы в пыльной дымке",
+        "description": "Слои горных хребтов уходят вдаль сквозь тёплую коричневую дымку над тёмной открытой равниной."
+      }
     },
     {
       "id": "bare-ridges",
@@ -681,7 +849,11 @@
       "tags": [
         "arrakis"
       ],
-      "demo": false
+      "demo": false,
+      "ru": {
+        "title": "Голые хребты",
+        "description": "Два неровных коричневых хребта поднимаются в бледное небо, на их склонах темнеют обнажённые породы."
+      }
     },
     {
       "id": "grazing-rearranged",
@@ -698,7 +870,11 @@
       "tags": [
         "summer 2026"
       ],
-      "demo": false
+      "demo": false,
+      "ru": {
+        "title": "Пастбище, переставленное",
+        "description": "Тапир склонил голову над ярко-зелёной травой, а вертикальные коллажные полосы слева переставляют газон."
+      }
     },
     {
       "id": "quiet-turquoise",
@@ -715,7 +891,11 @@
       "tags": [
         "summer 2026"
       ],
-      "demo": false
+      "demo": false,
+      "ru": {
+        "title": "Тихая бирюза",
+        "description": "Низкий скалистый выступ прерывает широкое бирюзовое море под приглушённым серо-голубым небом."
+      }
     },
     {
       "id": "shoreline-fragments",
@@ -732,7 +912,11 @@
       "tags": [
         "summer 2026"
       ],
-      "demo": false
+      "demo": false,
+      "ru": {
+        "title": "Фрагменты берега",
+        "description": "Прямоугольные коллажные полосы повторяют и сдвигают детали камней и бирюзовой ряби."
+      }
     },
     {
       "id": "the-inverted-range",
@@ -749,7 +933,11 @@
       "tags": [
         "summer 2026"
       ],
-      "demo": false
+      "demo": false,
+      "ru": {
+        "title": "Перевёрнутый хребет",
+        "description": "Перевёрнутая горная гряда висит у верхнего края бледно-голубого неба, почти в центре — снежная вершина."
+      }
     },
     {
       "id": "flight-in-pieces",
@@ -766,7 +954,11 @@
       "tags": [
         "summer 2026"
       ],
-      "demo": false
+      "demo": false,
+      "ru": {
+        "title": "Полёт по частям",
+        "description": "Маленький самолёт пересекает голубое небо рядом с лиственными ветвями, а высокие полупрозрачные коллажные полосы разрезают облака."
+      }
     },
     {
       "id": "below-the-peaks",
@@ -783,7 +975,11 @@
       "tags": [
         "summer 2026"
       ],
-      "demo": false
+      "demo": false,
+      "ru": {
+        "title": "Под вершинами",
+        "description": "Человек в тёмной рубашке смотрит в сторону на фоне зелёной горной долины и зубчатых далёких вершин."
+      }
     },
     {
       "id": "a-ridge-interrupted",
@@ -800,7 +996,11 @@
       "tags": [
         "summer 2026"
       ],
-      "demo": false
+      "demo": false,
+      "ru": {
+        "title": "Прерванный гребень",
+        "description": "Группа маленьких фигур стоит вдоль голого гребня, который прерывают вертикальные коллажные полосы и перевёрнутый фрагмент."
+      }
     },
     {
       "id": "facing-the-sea",
@@ -817,7 +1017,11 @@
       "tags": [
         "summer 2026"
       ],
-      "demo": false
+      "demo": false,
+      "ru": {
+        "title": "Лицом к морю",
+        "description": "Человек стоит на каменистом берегу лицом к бирюзовой воде, подняв руку к голове, под небом в облачных полосах."
+      }
     },
     {
       "id": "snow-above-shadow",
@@ -834,7 +1038,11 @@
       "tags": [
         "summer 2026"
       ],
-      "demo": false
+      "demo": false,
+      "ru": {
+        "title": "Снег над тенью",
+        "description": "Ослепительно снежные вершины поднимаются над тёмными перекрывающимися хребтами под фактурным бирюзовым небом."
+      }
     },
     {
       "id": "hills-in-passing",
@@ -851,7 +1059,11 @@
       "tags": [
         "summer 2026"
       ],
-      "demo": false
+      "demo": false,
+      "ru": {
+        "title": "Холмы на ходу",
+        "description": "Размытые деревья на переднем плане проносятся перед сухим каменистым склоном и полосой зелёного леса."
+      }
     }
   ],
   "releases": [
