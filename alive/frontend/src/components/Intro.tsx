@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { useReducedMotion } from '../hooks/useReducedMotion'
+import { useDocumentClass } from '../hooks/useDocumentClass'
+import { FilmGrain } from './FilmGrain'
 
 export function Intro({ ready, image }: { ready: boolean; image?: string }) {
   const reduced = useReducedMotion()
@@ -12,6 +14,7 @@ export function Intro({ ready, image }: { ready: boolean; image?: string }) {
   const entrance=useRef<gsap.core.Timeline|null>(null)
   const reveal=useRef<gsap.core.Timeline|null>(null)
   const done=useRef(false)
+  useDocumentClass('intro-open',visible&&!reduced)
   useEffect(()=>{
     const preference=window.matchMedia('(prefers-reduced-motion: reduce)')
     if(preference.matches){done.current=true;sessionStorage.setItem('alive-intro-seen','1')}
@@ -54,5 +57,7 @@ export function Intro({ ready, image }: { ready: boolean; image?: string }) {
     <div ref={dark} className="intro-black"/>
     <div ref={paper} className="intro-paper"><div className="intro-center"><div className="intro-word">a.l.i.v.e</div><p>actual life,</p></div></div>
     <div className="intro-controls"><span role="status">{ready&&assetReady?'The archive is ready':'Opening the archive'}</span><button className="text-button" onClick={()=>finish(true)}>Skip intro</button></div>
+    {/* The modal intro sits in the top layer, above the page grain, so it carries its own. */}
+    <FilmGrain className="intro-grain"/>
   </dialog>
 }

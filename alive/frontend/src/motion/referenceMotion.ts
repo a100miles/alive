@@ -8,19 +8,31 @@ export function relativeIndex(index: number, position: number, count: number) {
   return modulo(index - position + count / 2, count) - count / 2
 }
 
-export function discPose(offset: number, width: number, height: number) {
-  const mobile = width < 700
-  const depth = mobile ? Math.exp(-Math.abs(offset) * .76) : Math.pow(offset < 0 ? 1.25 : 1.19, offset)
-  const receding = clamp(offset, -1, 0)
+// The projection depends on the diameter, not the width of an ultrawide window.
+export function discLayout(width: number, height: number) {
+  const portrait = width < 700 || width < height * .9
+  const size = portrait ? Math.min(width * .705, height * .49) : Math.min(width * .53, height * .678)
+  return { portrait, size, center: portrait ? Math.max(height * .48, 184 + size * .43) : height * .482 }
+}
+
+export function discPose(offset: number, width: number, height: number, velocity = 0) {
+  const { portrait, size } = discLayout(width, height)
+  const depth = clamp(offset, -3, 2)
+  const behind = Math.max(0, -depth)
+  const ahead = Math.max(0, depth)
+  // The near side spreads further in one step than the far side. The change
+  // of yaw keeps the rear disc round as it approaches the vanishing point.
+  const travel = (Math.pow(1.4, depth) - 1) / .4
+  const lean = Math.tanh(velocity / 6) * (portrait ? .38 : 1) / (1 + depth * depth)
   return {
-    x: mobile ? offset * width * .5 : width * .428 * (Math.pow(1.4, offset) - 1) / .4,
-    y: mobile ? Math.abs(offset) * height * .12 : -height * .24 * (Math.pow(1.7, offset) - 1) / .7,
-    scale: clamp(depth, .15, 2),
-    rotationX: 49 - receding * 3,
-    rotationY: -31 - receding * 13,
-    rotationZ: -23,
-    zIndex: 20 + Math.round(offset * 2),
-    opacity: Math.abs(offset) > 3 ? 0 : 1,
+    x: portrait ? depth * width * .5 : travel * size * 1.025,
+    y: portrait ? Math.abs(depth) * size * .33 : size * (.325 * (1 - Math.pow(.4, behind)) - .325 * ahead),
+    scale: portrait ? Math.exp(-Math.abs(depth) * .88) : Math.pow(.79, behind) * Math.pow(1.14, ahead),
+    rotationX: 39 + Math.min(2, Math.abs(depth) * 2) - lean * 4,
+    rotationY: -24 + Math.min(27, 15 * behind) - Math.min(25, 20 * ahead) + lean * 15,
+    rotationZ: -22 + lean * 6,
+    zIndex: 20 + Math.round(depth * 2),
+    opacity: clamp(1 - Math.max(0, Math.abs(offset) - (portrait ? 1 : 3)), 0, 1),
   }
 }
 

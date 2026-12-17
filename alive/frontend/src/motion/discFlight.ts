@@ -31,6 +31,7 @@ export function createDiscFlight(source: HTMLElement, releaseId: string, depart:
       const parentRect = parent.getBoundingClientRect()
       const style = getComputedStyle(destination)
       const size = parseFloat(style.width)
+      shell.style.setProperty('--disc-size', style.width)
       const pose = discPose(0, window.innerWidth, parent.clientHeight)
       const targetX = parentRect.left + parseFloat(style.left)
       const targetY = parentRect.top + parseFloat(style.top)
@@ -45,7 +46,7 @@ export function createDiscFlight(source: HTMLElement, releaseId: string, depart:
         .to(shell, { x: targetX - rect.left + (size - rect.width) / 2, y: targetY - rect.top + (size - rect.height) / 2,
           scale: 1, duration: .82, ease: 'power3.inOut' }, 0)
         .to(plane, { rotationX: pose.rotationX, rotationY: pose.rotationY, rotationZ: pose.rotationZ,
-          transformPerspective: size * 2.5, duration: .82, ease: 'power3.inOut' }, 0)
+          transformPerspective: size * 2, duration: .82, ease: 'power3.inOut' }, 0)
         .to(rotor, { rotation: 360, duration: .82, ease: 'power2.out' }, 0)
         .to(home, { opacity: 0, duration: .3 }, .52)
         .to(incomingArt, { opacity: 1, duration: .3 }, .52)

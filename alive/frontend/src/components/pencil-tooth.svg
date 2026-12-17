@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="199" height="193" viewBox="0 0 199 193" preserveAspectRatio="none" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<filter id="grain" filterUnits="userSpaceOnUse" x="0" y="0" width="199" height="193">
+<feTurbulence type="fractalNoise" baseFrequency=".61" numOctaves="3" seed="19" stitchTiles="stitch"/>
+<feColorMatrix type="luminanceToAlpha"/>
+<feComponentTransfer><feFuncA type="table" tableValues=".04 .14 .44 .85 .98 1 1 1 1"/></feComponentTransfer>
+</filter><rect width="199" height="193" filter="url(#grain)"/>
+</svg>

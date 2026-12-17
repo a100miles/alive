@@ -10,6 +10,16 @@
     <meta property="og:type" content="website" />
     <link rel="icon" type="image/png" href="/logo.png" />
     <title>a.l.i.v.e — actual life,</title>
+    <script>
+      // Apply the saved or system theme before first paint (no light flash). Mirrors src/theme.ts.
+      (function () {
+        var theme
+        try { theme = localStorage.getItem('alive-theme') } catch (error) { theme = null }
+        if (theme !== 'light' && theme !== 'dark') theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        document.documentElement.dataset.theme = theme
+        if (theme === 'dark') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#151513')
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>

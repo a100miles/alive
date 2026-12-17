@@ -1,5 +1,4 @@
 ﻿import { useCallback, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
-import gsap from 'gsap'
 import { ArrowDown, ArrowUp, ArrowLeft } from 'lucide-react'
 import type { Album, Photo } from '../types'
 import { MediaImage } from '../components/MediaImage'
@@ -9,6 +8,18 @@ import { useViewport } from '../hooks/useViewport'
 import { useKineticSelection } from '../motion/useKineticSelection'
 import { reelPose, relativeIndex } from '../motion/referenceMotion'
 import './photography.css'
+
+const round = (value: number) => Math.round(value * 1000) / 1000
+type StyleKey = 'transform' | 'opacity' | 'zIndex' | 'filter' | 'visibility'
+// Unchanged writes would still invalidate style, so remember what was written.
+const written = new WeakMap<HTMLElement, Partial<Record<StyleKey, string>>>()
+function writeStyle(element: HTMLElement, key: StyleKey, value: string) {
+  let previous = written.get(element)
+  if (!previous) written.set(element, previous = {})
+  if (previous[key] === value) return
+  previous[key] = value
+  element.style[key] = value
+}
 
 function PhotoReel({ photos, albums, album, onAlbum, onStrip }: { photos: Photo[]; albums: Album[]; album: string; onAlbum: (id: string) => void; onStrip: () => void }) {
   const viewport = useViewport()
@@ -37,13 +48,29 @@ function PhotoReel({ photos, albums, album, onAlbum, onStrip }: { photos: Photo[
   const count = useRef<HTMLSpanElement>(null)
   const [viewer, setViewer] = useState<number | null>(null)
   const render = useCallback((position: number, velocity: number) => {
+    // Runs every animation frame: write styles directly (same transform order
+    // GSAP produced) and skip elements that are already hidden.
+    const perspective = viewport.width * 1.3
     planes.current.forEach((plane, i) => {
       const offset = relativeIndex(i, position, photos.length)
-      if (plane) gsap.set(plane, { ...reelPose(offset, viewport.width, height), transformPerspective: viewport.width * 1.3, force3D: true })
+      if (plane) {
+        const pose = reelPose(offset, viewport.width, height)
+        // Fully transparent planes keep their last transform until they return.
+        if (pose.opacity !== 0) writeStyle(plane, 'transform', `perspective(${perspective}px) translate3d(${round(pose.x)}px, ${round(pose.y)}px, 0px) rotate(${round(pose.rotationZ)}deg) rotateY(${round(pose.rotationY)}deg) rotateX(${round(pose.rotationX)}deg) scale(${round(pose.scale)}, ${round(pose.scale)})`)
+        writeStyle(plane, 'zIndex', String(pose.zIndex))
+        writeStyle(plane, 'opacity', String(pose.opacity))
+      }
       const description = descriptions.current[i]
-      if (description) gsap.set(description, { y: offset * height * .235, opacity: Math.max(0, 1 - Math.abs(offset) * .74), filter: `blur(${Math.min(2, Math.abs(offset) * .7)}px)`, visibility: Math.abs(offset) > 2.2 ? 'hidden' : 'visible' })
+      if (description) {
+        const hidden = Math.abs(offset) > 2.2
+        writeStyle(description, 'visibility', hidden ? 'hidden' : 'visible')
+        if (hidden) return
+        writeStyle(description, 'transform', `translate(0px, ${round(offset * height * .235)}px)`)
+        writeStyle(description, 'opacity', String(round(Math.max(0, 1 - Math.abs(offset) * .74))))
+        writeStyle(description, 'filter', `blur(${round(Math.min(2, Math.abs(offset) * .7))}px)`)
+      }
     })
-    if (count.current) gsap.set(count.current, { filter: `blur(${Math.min(8, Math.abs(velocity) * 65)}px)` })
+    if (count.current) writeStyle(count.current, 'filter', `blur(${round(Math.min(8, Math.abs(velocity) * 65))}px)`)
   }, [photos.length, viewport.width, height])
   const { surface, index, bind, goTo, move } = useKineticSelection({ count: photos.length, loop: true, axis: 'y', step: height * .36, mediaOnly: true, render })
   useLayoutEffect(() => { if (document.activeElement?.classList.contains('reel-plane')) planes.current[index]?.focus({preventScroll:true}) }, [index])

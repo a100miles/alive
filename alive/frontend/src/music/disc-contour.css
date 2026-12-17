@@ -1,14 +1,41 @@
-/* Frame-calibrated hover linework; the physical disc plane never spins. */
-.disc-hover-contour { position: absolute; inset: -4.5%; width: 109%; height: 109%; overflow: visible; pointer-events: none; opacity: 0; transition: opacity .3s cubic-bezier(.32,.72,0,1); }
-.disc-hover-contour path { fill: none; stroke: var(--ink); stroke-width: .65; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: .76 .08 .12 .04; transform-origin: 100px 100px; }
-.disc-hover-contour path + path { stroke-width: .38; stroke-dasharray: .29 .12 .46 .13; }
-.archive-disc.is-active:is(:hover,:focus-visible) .disc-hover-contour { opacity: 1; }
-.archive-disc.is-active:is(:hover,:focus-visible) .disc-hover-contour path { animation: contour-orbit 3.8s linear infinite; }
-.archive-disc.is-active:is(:hover,:focus-visible) .disc-hover-contour path + path { animation: contour-return 5.4s linear infinite; }
-@keyframes contour-orbit { to { transform: rotate(360deg); stroke-dashoffset: -.22; } }
-@keyframes contour-return { to { transform: rotate(-360deg); stroke-dashoffset: .35; } }
-@media (hover: none) { .archive-disc.is-active .disc-hover-contour { opacity: .85; } }
-@media (prefers-reduced-motion: reduce) {
-  .archive-disc.is-active .disc-hover-contour path { animation: none !important; }
-  .disc-hover-contour { transition: none; }
+.disc-hover-contour {
+  position: absolute;
+  inset: -5.5%;
+  width: 111%;
+  height: 111%;
+  overflow: visible;
+  opacity: 0;
+  transition: opacity .28s ease-out;
+  /* The tracing contour repaints alone instead of the whole cover. */
+  will-change: transform;
 }
+.disc-hover-contour path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: .83;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transform-origin: 100px 100px;
+  stroke-dasharray: .8 .2;
+}
+.disc-hover-contour path + path { stroke-width: .55; stroke-dasharray: .64 .36; }
+:is(.archive-disc, .following-release, .home-release):is(:hover, :focus-visible) .disc-hover-contour { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  :is(.archive-disc, .following-release, .home-release):is(:hover, :focus-visible) .disc-hover-contour path {
+    animation: contour-orbit 2.7s linear infinite;
+  }
+  :is(.archive-disc, .following-release, .home-release):is(:hover, :focus-visible) .disc-hover-contour path + path {
+    animation-delay: -.14s;
+    animation-duration: 3.15s;
+    animation-direction: reverse;
+  }
+}
+@keyframes contour-orbit {
+  0% { stroke-dasharray: .08 .92; stroke-dashoffset: .55; }
+  20% { stroke-dasharray: .79 .21; }
+  48% { stroke-dasharray: .96 .04; }
+  72% { stroke-dasharray: .65 .35; }
+  100% { stroke-dasharray: .08 .92; stroke-dashoffset: -.45; }
+}
+@media (hover: none) { .archive-disc.is-active .disc-hover-contour { opacity: .76; } }
+@media (prefers-reduced-motion: reduce) { .disc-hover-contour { transition: none; } }

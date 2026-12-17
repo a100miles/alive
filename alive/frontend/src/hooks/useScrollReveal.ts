@@ -11,7 +11,7 @@ export function useScrollReveal(root: RefObject<HTMLElement | null>, sceneKey: s
   useLayoutEffect(() => {
     if (reduced || suspended || !root.current) return
     const context = gsap.context(() => {
-      const sections = root.current!.querySelectorAll<HTMLElement>('[data-scroll-reveal], [data-scroll-fade], .about-body, .contact-body, .release-details')
+      const sections = root.current!.querySelectorAll<HTMLElement>('[data-scroll-reveal], [data-scroll-fade], .about-body, .contact-body')
       sections.forEach(section => {
         section.classList.add('scroll-reveal')
         if (!section.hasAttribute('data-scroll-fade')) gsap.fromTo(section, { y: 24 }, {

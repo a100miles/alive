@@ -1,44 +1,137 @@
 .home-title-row { position: relative; }
-.home-pencil { position: absolute; inset: 0; pointer-events: none; }
-.pencil-definitions { position: absolute; width: 0; height: 0; }
-.pencil-sun { position: absolute; top: -88px; right: 0; width: clamp(150px, 14vw, 225px); padding: 0; pointer-events: auto; color: var(--ink); }
-.pencil-sun svg { display: block; width: 100%; overflow: hidden; }
+:root { --sky-width: clamp(150px, 14vw, 225px); }
+.home-pencil {
+  position: absolute;
+  inset: -88px 0 0;
+  overflow: clip;
+  pointer-events: none;
+  --sun-travel: min(32vw, 440px);
+  --sun-drop: min(47%, 9svh);
+}
+.home-mounted:not(.music-mounted) .site-header { margin-right: var(--sky-width); padding-right: 0; }
+.pencil-sun {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: var(--sky-width);
+  aspect-ratio: 220 / 190;
+  padding: 0;
+  pointer-events: auto;
+  color: var(--ink);
+}
+/* The sky clips at the page edge. Both drawings have room to travel outside
+   the button, while its focus ring and hit area stay still. */
+.pencil-sky, .pencil-moon { position: absolute; inset: 0; pointer-events: none; }
+.pencil-sun svg {
+  position: absolute;
+  left: 0;
+  top: calc(-65 / 190 * 100%);
+  width: calc(320 / 220 * 100%);
+  height: calc(255 / 190 * 100%);
+}
+.pencil-sky { transform-origin: 86% 10%; }
+.pencil-sky--moon { opacity: 0; visibility: hidden; translate: 68% 0; transform: translateY(38%) rotate(28deg); }
+:root[data-theme="dark"] .pencil-sky--sun {
+  opacity: 0;
+  visibility: hidden;
+  translate: calc(-1 * var(--sun-travel)) 0;
+  transform: translateY(var(--sun-drop)) rotate(-24deg);
+}
+:root[data-theme="dark"] .pencil-sky--moon { opacity: 1; visibility: visible; translate: 0 0; transform: none; }
+.pencil-moon { transform-origin: 88% 7%; animation: pencil-moon-drift 9s ease-in-out infinite paused; }
+@media (prefers-reduced-motion: no-preference) {
+  /* No background-color transitions here: animating the page and the large masked
+     paper layer repainted everything per frame. The theme view transition fades instead. */
+  /* Stagger the two arcs. Different horizontal and vertical easing bends
+     the route, and CSS can reverse it from any intermediate position. */
+  .pencil-sky {
+    transition: translate 1.05s cubic-bezier(.18,.74,.24,1) .32s,
+      transform 1.05s cubic-bezier(.39,.04,.25,1) .32s, opacity .48s ease .36s, visibility 0s .32s;
+  }
+  :root[data-theme="dark"] .pencil-sky--sun, :root:not([data-theme="dark"]) .pencil-sky--moon {
+    transition: translate .9s cubic-bezier(.3,.05,.55,.98), transform .9s cubic-bezier(.11,.68,.44,1),
+      opacity .39s ease-in .45s, visibility 0s .9s;
+  }
+}
+@media (min-width: 601px) and (max-width: 880px) {
+  .home-pencil { --sun-travel: calc(45vw - 156px); }
+}
 .pencil-sun:focus-visible { outline-offset: -8px; }
-.pencil-meadow { position: absolute; bottom: 3.5%; left: 6%; width: 88%; height: auto; max-height: 23%; }
-.pencil-ray { stroke-dasharray: 1 1; animation: pencil-retrace var(--trace-duration) linear var(--trace-delay) infinite; animation-play-state: paused; }
-.pencil-flower { transform-box: view-box; animation: pencil-wind var(--wind-duration) ease-in-out var(--wind-delay) infinite; animation-play-state: paused; }
-.pencil-flower-echo { opacity: var(--echo-opacity); animation-name: pencil-wind, pencil-wind-echo; }
-.home-pencil[data-running="true"] :is(.pencil-ray, .pencil-flower) { animation-play-state: running; }
-body:has(.intro[open]) :is(.pencil-ray, .pencil-flower) { animation-play-state: paused; }
-@keyframes pencil-wind {
-  0%, 100% { transform: rotate(-3deg) skewX(-1deg); }
-  28% { transform: rotate(var(--wind-lean)) skewX(2deg); }
-  46% { transform: rotate(2deg) skewX(.5deg); }
-  65% { transform: rotate(4deg) skewX(1deg); }
-  84% { transform: rotate(-4deg) skewX(-1.5deg); }
+/* The sun is Home's theme switch, so the header toggle steps aside here. */
+.home-mounted:not(.music-mounted) .site-header .theme-toggle { display: none; }
+/* A single piece of shaded paper extends from the hilltops to the bottom
+   of the band. Only its top edge is masked, with a solid overlap below. */
+.pencil-ground {
+  --ridge-height: min(6vw, 8svh, 72px);
+  --sky: calc(var(--tree-height) + 8px);
+  position: absolute;
+  inset: calc(-1 * (var(--sky) + var(--ridge-height))) 0 0;
+  overflow: hidden;
+  pointer-events: none;
 }
-@keyframes pencil-wind-echo {
-  0%, 46%, 100% { opacity: .025; }
-  23%, 72% { opacity: var(--echo-opacity); }
+.pencil-soil {
+  position: absolute;
+  inset: var(--sky) 0 0;
+  mask: var(--ridge) top left / 100% var(--ridge-height) no-repeat,
+    linear-gradient(transparent calc(var(--ridge-height) - 3px), #000 calc(var(--ridge-height) - 3px));
 }
-@keyframes pencil-retrace {
-  0% { stroke-dashoffset: 1; opacity: 0; }
-  2% { stroke-dashoffset: 1; opacity: .9; }
-  4% { stroke-dashoffset: .72; opacity: .95; }
-  5% { stroke-dashoffset: .68; opacity: .8; }
-  8% { stroke-dashoffset: .23; opacity: 1; }
-  10%, 66% { stroke-dashoffset: 0; opacity: .9; }
-  92%, 100% { stroke-dashoffset: 0; opacity: 0; }
+.pencil-field {
+  --sheet: max(100%, 2800px) max(100%, 1300px);
+  background: var(--grass) var(--pencil-strokes) center top / var(--sheet) no-repeat;
+}
+.pencil-field::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--paper);
+  mask: var(--pencil-gaps-baked, url('./pencil-gaps.svg')) center top / var(--sheet) no-repeat;
+}
+:is(.pencil-tree, .pencil-flower, .pencil-house-art, .pencil-smoke, .pencil-sky > svg:first-child, .pencil-moon-face, .contact-flower, .contact-bird) {
+  mask-image: url('./pencil-tooth.svg');
+}
+.pencil-meadow { position: absolute; inset: var(--sky) 0 auto; height: var(--ridge-height); }
+.pencil-meadow svg { position: absolute; overflow: visible; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.pencil-grass { inset: 0; width: 100%; height: 100%; }
+.pencil-tuft { height: calc(var(--tree-height) * .095); width: auto; translate: -50% -87%; stroke: var(--grass); }
+.pencil-tree, .pencil-flower { width: auto; translate: -50% -98%; transform-origin: center bottom; }
+.pencil-tree { height: var(--tree-height); }
+.pencil-window-light { opacity: 0; }
+.pencil-house { position: relative; }
+.pencil-house-art { display: block; width: 100%; height: auto; overflow: visible; }
+.pencil-smoke { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; opacity: .8; }
+.pencil-smoke + .pencil-smoke { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .pencil-window-light { transition: opacity .65s ease-in-out; }
+  .pencil-smoke { animation: chimney-drift 5.4s ease-in-out var(--smoke-delay) infinite paused; will-change: transform, opacity; }
+  .pencil-house[data-running="true"] .pencil-smoke { animation-play-state: running; }
+  html.intro-open .pencil-house .pencil-smoke { animation-play-state: paused; }
+}
+/* Percentages of the 220 x 222 drawing, so the drift scales with the house. */
+@keyframes chimney-drift {
+  0% { transform: translate(0, 1.4%); opacity: 0; }
+  19% { transform: translate(-.5%, -.5%); opacity: .9; }
+  58% { transform: translate(2.3%, -7.7%); opacity: .66; }
+  100% { transform: translate(8.2%, -19.4%); opacity: 0; }
+}
+/* Rays: compositor-only "line boil" (opacity steps between pencil passes) plus a slow breathing sway. */
+.pencil-ray-bundle { position: absolute; inset: 0; transform-origin: 59% 31%; }
+.pencil-rays { opacity: 0; }
+.pencil-rays:first-child { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .pencil-rays { animation: pencil-boil 1.6s steps(1) calc(var(--frame) * -.4s) infinite paused; will-change: opacity; }
+  .pencil-ray-bundle { animation: pencil-breathe 7s ease-in-out infinite paused; will-change: transform; }
+}
+:root:not([data-theme="dark"], .intro-open) .pencil-sun[data-running="true"] :is(.pencil-rays, .pencil-ray-bundle),
+:root[data-theme="dark"]:not(.intro-open) .pencil-sun[data-running="true"] .pencil-moon { animation-play-state: running; }
+@keyframes pencil-boil { 0% { opacity: 1; } 25%, 100% { opacity: 0; } }
+@keyframes pencil-breathe { 0%, 100% { transform: rotate(-1.5deg) scale(.99); } 50% { transform: rotate(1.5deg) scale(1.01); } }
+@keyframes pencil-moon-drift {
+  0%, 100% { transform: translate(0, 0) rotate(-3deg); }
+  50% { transform: translate(-1.5%, 2%) rotate(3deg); }
 }
 @media (max-width: 600px) {
-  .pencil-sun { top: -76px; width: 150px; }
-  .pencil-meadow { left: 3%; width: 94%; bottom: 5%; height: 115px; }
-}
-@media (max-height: 480px) and (min-width: 601px) {
-  .pencil-meadow { max-height: 18%; bottom: 1%; }
+  .home-pencil { top: -76px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .pencil-ray { animation: none; stroke-dashoffset: 0; opacity: .65; }
-  .pencil-flower { animation: none; transform: none; }
-  .pencil-flower-echo { display: none; }
+  .pencil-moon { animation: none; }
 }

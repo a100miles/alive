@@ -1,10 +1,19 @@
 @import "tailwindcss";
 
-@theme { --color-paper: #f8f7f3; --color-ink: #171717; --font-sans: 'Cutive Mono', monospace; --font-display: 'Indie Flower', cursive; }
-:root { font-family: 'Cutive Mono', monospace; color: var(--ink); background: var(--paper); font-synthesis: none; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; --paper: var(--color-paper); --ink: var(--color-ink); --muted: #60605b; --line: #d8d6cf; --quiet: #eeece6; --curtain: #e8e5dc; --grain-opacity: .42; --gutter: clamp(20px, 3.1vw, 52px); }
+@theme { --color-paper: #f8f7f3; --color-ink: #171717; --font-sans: 'Arvo', Georgia, serif; --font-display: 'Indie Flower', cursive; }
+:root { --grass: #135f28; font-family: 'Arvo', Georgia, serif; color: var(--ink); background: var(--paper); font-synthesis: none; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; --paper: var(--color-paper); --ink: var(--color-ink); --muted: #60605b; --line: #d8d6cf; --quiet: #eeece6; --curtain: #e8e5dc; --grain-opacity: .42; --gutter: clamp(20px, 3.1vw, 52px); }
 * { box-sizing: border-box; }
 body { margin: 0; min-width: 320px; text-transform: lowercase; }
-body:has(.persistent-player) { padding-bottom: 100px; }
+/* Room for the fixed player lives inside the footer, so its background (dark on Home) continues beneath the player instead of leaving a paper strip. */
+html.has-player { scroll-padding-bottom: calc(var(--player-height, 100px) + 24px + env(safe-area-inset-bottom)); }
+/* Room under the fixed player is reserved on the body, so the footer keeps its size.
+   On Home that strip takes the footer's dark colour, so no paper band shows below it. */
+html.has-player body { --player-space: calc(var(--player-height, 100px) + env(safe-area-inset-bottom)); padding-bottom: var(--player-space); }
+/* Home has no footer: the meadow band itself grows by the player's height, so the
+   pencil field continues under the player instead of a dark strip appearing. */
+html.has-player.home-mounted body { padding-bottom: 0; }
+html.has-player .home-listening-band::after { content: ""; display: block; height: var(--player-space); }
+html.has-player.music-mounted body { background: linear-gradient(to top, var(--quiet) var(--player-space), transparent var(--player-space)); }
 button, a, input { -webkit-tap-highlight-color: transparent; }
 button, input { font: inherit; }
 button, input, select, textarea { text-transform: inherit; }
@@ -33,9 +42,11 @@ button.underlined-link { border-bottom: 0; text-decoration: none; text-transform
 .underlined-link:hover { color: var(--muted); }
 .skip-link { position: fixed; top: -80px; left: 20px; padding: 16px; background: var(--ink); color: var(--paper); z-index: 200; }
 .skip-link:focus { top: 12px; }
-.site-header { display: flex; align-items: center; justify-content: center; padding: 20px var(--gutter); min-height: 88px; position: relative; z-index: 60; }
+.site-header { display: flex; align-items: center; justify-content: flex-start; padding: 20px var(--gutter); min-height: 88px; position: relative; z-index: 60; }
+/* Navigation sits on the left edge; the theme toggle keeps to the right. */
+.site-header .theme-toggle { margin-left: auto; }
 .brand { font-family: 'Indie Flower', cursive; font-size: 30px; line-height: 1; position: relative; display: inline-flex; align-items: center; min-height: 44px; }
-.brand-meaning { font-family: 'Cutive Mono', monospace; font-size: 10px; position: absolute; top: 43px; left: 1px; width: 100%; white-space: nowrap; opacity: 0; transform: translateY(-3px); transition: opacity .2s, transform .2s; }
+.brand-meaning { font-family: 'Arvo', Georgia, serif; font-size: 10px; position: absolute; top: 43px; left: 1px; width: 100%; white-space: nowrap; opacity: 0; transform: translateY(-3px); transition: opacity .2s, transform .2s; }
 .brand:hover .brand-meaning, .brand:focus-visible .brand-meaning { opacity: 1; transform: none; }
 .desktop-nav { font-family: 'Arvo', Georgia, serif; display: flex; gap: 35px; align-items: center; font-size: 13px; }
 .desktop-nav a, .menu-toggle { position: relative; padding: 14px 0; }
@@ -86,11 +97,39 @@ main { min-height: calc(100svh - 174px); }
 .spread-aside { padding-top: 88px; }
 .detail-photo img { width: 100%; height: auto; }
 .spread-aside > p { font-family: 'Indie Flower', cursive; font-size: 25px; line-height: 1.2; margin: 24px 0 14px; }
-.home-listening-band { --paper: #171717; --ink: var(--color-paper); --muted: #bab9b3; background: var(--paper); color: var(--ink); margin-top: 0; padding-block: 135px 130px; }
+.home-listening-band {
+  --tree-height: min(24vw, clamp(100px, 14vw, 216px), 22svh);
+  --pencil-strokes: var(--pencil-strokes-baked, url('./components/pencil-field.svg'));
+  --ink: var(--color-paper);
+  --muted: #e4efdf;
+  position: relative;
+  background: var(--grass);
+  color: var(--ink);
+  padding-block: 135px 56px;
+}
+.home-listening, .home-house { position: relative; }
+/* Extra green pencil passes behind the copy and the small disc caption.
+   Their feathered margins stay outside the text, including when it wraps. */
+.home-listening > div, .home-release p { position: relative; isolation: isolate; }
+.home-listening > div::before, .home-release p::before {
+  --fade: var(--gutter);
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: calc(-1 * var(--fade));
+  pointer-events: none;
+  background: var(--grass) var(--pencil-strokes) 46% 61% no-repeat;
+  background-blend-mode: soft-light;
+  opacity: .98;
+  mask: linear-gradient(to right, transparent, black var(--fade), black calc(100% - var(--fade)), transparent),
+    linear-gradient(transparent, black var(--fade), black calc(100% - var(--fade)), transparent);
+  mask-composite: intersect;
+}
 .home-listening { margin: 0 auto; padding-inline: var(--gutter); display: grid; grid-template-columns: 1fr 1fr; gap: 12%; max-width: 1220px; align-items: center; }
 .home-listening .underlined-link { border: 0; }
 .home-listening .ink-emphasis { background: transparent; color: inherit; padding: 0; }
-body:has(.home-listening-band) .site-footer { --paper: #171717; --ink: var(--color-paper); --muted: #bab9b3; background: var(--paper); color: var(--muted); border-top: 0; margin-inline: 0; padding-inline: var(--gutter); }
+/* Home ends on the meadow: no footer for now (Music hides it the same way). */
+html.home-mounted .site-footer { display: none; }
 .home-release { cursor: pointer; }
 .home-release .home-disc { transition: transform .35s cubic-bezier(.16,1,.3,1); }
 .home-release:is(:hover,:focus-visible) .home-disc { transform: translateY(-6px) scale(1.015); }
@@ -98,9 +137,8 @@ body:has(.home-listening-band) .site-footer { --paper: #171717; --ink: var(--col
 .home-listening p { font-size: 16px; line-height: 1.75; max-width: 33ch; margin: 27px 0; }
 .home-listening .underlined-link { margin-top: 15px; }
 .home-release { width: min(100%, 370px); justify-self: center; }
-.home-disc { width: 100%; aspect-ratio: 1; border-radius: 50%; position: relative; background-size: cover; background-position: center; mask-image: radial-gradient(circle, transparent 0 5%, #000 5.3%); box-shadow: 0 12px 28px #17171724; }
-.home-disc::before { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 9px solid #ddddcf55; background: conic-gradient(from 25deg, transparent 0deg, #ffffff30 50deg, transparent 100deg, #ffffff30 230deg, transparent 290deg); }
-.home-disc > span { position: absolute; inset: 42%; border-radius: 50%; border: 12px solid #d8d6cd99; }
+/* The Home disc is the same pressed CD as the listening room: silver rim, hub, light sweep and print. */
+.home-disc { width: 100%; aspect-ratio: 1; position: relative; border-radius: 50%; filter: drop-shadow(0 18px 26px #0000004d); }
 .home-release p { display: flex; justify-content: space-between; gap: 20px; font-size: 14px; margin: 20px 0; max-width: none; }
 .home-release p span { font-size: 12px; color: var(--muted); }
 .site-footer { display: flex; align-items: center; justify-content: space-between; gap: 20px; font-size: 11px; color: var(--muted); margin: 0 var(--gutter); padding: 24px 0; min-height: 86px; }
@@ -226,7 +264,7 @@ body:has(.home-listening-band) .site-footer { --paper: #171717; --ink: var(--col
   .contact-body > p { font-size: 18px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition: none !important; scroll-behavior: auto !important; }
 }
 
 /* A borderless frosted lens softens both scenes while the aperture opens. */
@@ -235,7 +273,7 @@ body:has(.home-listening-band) .site-footer { --paper: #171717; --ink: var(--col
 .scene-transitioning :focus, .scene-incoming :focus { outline: none; }
 .home-wordmark { font-family: 'Indie Flower', cursive; font-weight: 400; letter-spacing: -.035em; }
 .home-wordmark { animation: signature-write 1.6s cubic-bezier(.16,1,.3,1) both; }
-body:has(.intro[open]) .home-wordmark { animation: none; }
+html.intro-open .home-wordmark { animation: none; }
 @keyframes signature-write { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 -3% 0 0); } }
 @media (prefers-reduced-motion: reduce) { .home-wordmark { animation: none; } }
 
@@ -275,3 +313,10 @@ body:has(.intro[open]) .home-wordmark { animation: none; }
 .disc-flight .home-disc { position: absolute; inset: 0; width: 100%; height: 100%; transform: none; transition: none; }
 .disc-flight .disc-object { position: absolute; inset: 0; }
 @media (prefers-reduced-motion: reduce) { .home-release:is(:hover,:focus-visible) .home-disc { transform: none; } }
+
+/* A little pencil house standing in the listening band, below the text and disc. */
+.home-house { max-width: 1220px; margin: 72px auto 0; padding-inline: var(--gutter); }
+.pencil-house { display: block; width: calc(var(--tree-height) * 1.31); height: auto; overflow: visible; }
+@media (max-width: 600px) { .home-house { margin-top: 48px; } .pencil-house { margin-left: auto; } }
+/* Mobile Home keeps the listening-room link but not the disc. */
+@media (max-width: 600px) { .home-release { display: none; } }

@@ -1,0 +1,91 @@
+.archive-disc {
+  position: absolute;
+  left: calc(50% - var(--disc-size) / 2);
+  top: calc(var(--disc-center) - var(--disc-size) / 2);
+  width: var(--disc-size);
+  height: var(--disc-size);
+  padding: 0;
+  border-radius: 50%;
+  transform-style: preserve-3d;
+  outline-offset: 6px;
+}
+.archive-disc:active { cursor: grabbing; }
+.disc-plane, .disc-object, .disc-finish {
+  position: absolute;
+  inset: 0;
+  display: block;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.disc-object {
+  overflow: hidden;
+  container-type: inline-size;
+  background: var(--quiet);
+  mask-image: radial-gradient(closest-side, transparent 15%, black 15.4%);
+}
+.disc-art { width: 100%; height: 100%; object-fit: cover; }
+.music-cover-fallback { display: block; background: #b9b8af; }
+.disc-object::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(closest-side, transparent 97.3%, #25262b77 97.6%, #a2a5a9 98%, #e6e5e1 99%, #83868d 99.6%);
+  box-shadow: inset 0 -.45cqw .24cqw #383b4280, inset 0 .2cqw .2cqw #fff8;
+}
+.disc-finish {
+  /* Pointer lighting turns this layer only; the cover underneath is not repainted. */
+  will-change: transform;
+  background: conic-gradient(from 10deg, #fff0 5%, #fffb 14%, #fff0 22%, #18161626 39%, #fff2 58%, #fff0 65%, #fff4 79%, #fff0 88%);
+  opacity: .39;
+}
+.disc-hub {
+  position: absolute;
+  inset: 38%;
+  border-radius: 50%;
+  background:
+    radial-gradient(closest-side, #606167 63%, #b8babc 64%, #dddee0 71%, #eeedeb 77%, #8f9198 78%, #b0b3bb 81%, transparent 82% 95%, #9a9ca3 99%),
+    conic-gradient(from 24deg, #a6a8af, #e6e7e5, #878b93, #c2c4c7, #a6a8af);
+  box-shadow: 0 .25cqw .35cqw #14141645, inset 0 .15cqw .2cqw #fff8;
+}
+.disc-print {
+  position: absolute;
+  inset: 16% 13% auto;
+  font: 400 6.4cqw/1.12 var(--font-display);
+  text-align: center;
+  letter-spacing: -.03em;
+  color: var(--color-paper); /* printed on the artwork: same in either theme */
+  overflow-wrap: anywhere;
+  text-shadow: 0 .15em .35em #17171780;
+}
+.disc-object[data-print="020226"] .disc-print {
+  font-size: 13cqw;
+  color: #301b26;
+  text-shadow: none;
+  transform: rotate(-4deg);
+}
+.disc-object[data-print="dontwannabelikethis"] .disc-print { top: 19%; font-size: 7.1cqw; }
+.disc-object[data-print="somebodynotanybody"] .disc-print {
+  inset: auto 0 0;
+  padding: 10% 10% 18%;
+  font: 400 7.4cqw/1.15 var(--font-display);
+  background: linear-gradient(transparent, #100d09b0 40%, #100d0950);
+}
+.disc-object[data-print="sunrise"] .disc-print {
+  inset: auto 0 0;
+  padding: 8% 10% 14%;
+  color: #6a2516;
+  background: linear-gradient(transparent, #f7e8caed 40%);
+  font: 400 13cqw/1 var(--font-display);
+  text-shadow: none;
+}
+.disc-play-state {
+  position: absolute;
+  inset: 65% 0 auto;
+  width: fit-content;
+  margin: auto;
+  padding: .15em .55em;
+  font-size: 2.8cqw;
+  color: var(--color-paper);
+  background: var(--color-ink);
+}
