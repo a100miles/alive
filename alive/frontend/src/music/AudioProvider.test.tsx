@@ -34,6 +34,7 @@ function Probe({ page = 'music' }: { page?: string }) {
     <button onClick={() => audio.choose('one')}>First</button><button onClick={() => audio.choose('two')}>Second</button>
     <button onClick={() => audio.choose('silent')}>Silent</button><button onClick={audio.toggle}>Toggle</button>
     <button onClick={audio.next}>Next</button><button onClick={() => audio.seek(999)}>Seek</button>
+    <button onClick={() => audio.setVolume(0.25)}>Quiet</button><button onClick={audio.toggleMute}>Mute</button>
   </>;
 }
 
@@ -97,5 +98,37 @@ describe('persistent audio ownership', () => {
     view.unmount();
     expect(media.paused).toBe(true);
     expect(media.src).toBe('');
+  });
+
+  it('uses a persistent gain node when the browser locks native volume', async () => {
+    Object.defineProperty(media, 'volume', { get: () => 1, set: () => undefined });
+    const source = { connect: vi.fn(), disconnect: vi.fn() };
+    const gain = { gain: { value: 1 }, connect: vi.fn(), disconnect: vi.fn() };
+    const context = {
+      state: 'suspended', destination: {}, createGain: vi.fn(() => gain),
+      createMediaElementSource: vi.fn(() => source),
+      resume: vi.fn(async () => { context.state = 'running'; }),
+      close: vi.fn(async () => { context.state = 'closed'; }),
+    };
+    const makeContext = vi.fn(function () { return context; });
+    vi.stubGlobal('AudioContext', makeContext);
+    const view = render(<AudioProvider releases={releases} tracks={tracks}><Probe /></AudioProvider>);
+    expect(makeContext).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByText('First'));
+    await waitFor(() => expect(screen.getByTestId('state').textContent).toBe('playing'));
+    expect(context.createMediaElementSource).toHaveBeenCalledWith(media);
+    expect(context.resume).toHaveBeenCalledOnce();
+    expect(gain.gain.value).toBe(0.8);
+    fireEvent.click(screen.getByText('Quiet'));
+    expect(gain.gain.value).toBe(0.25);
+    fireEvent.click(screen.getByText('Mute'));
+    expect(gain.gain.value).toBe(0);
+    fireEvent.click(screen.getByText('Mute'));
+    expect(gain.gain.value).toBe(0.25);
+    fireEvent.click(screen.getByText('Next'));
+    expect(makeContext).toHaveBeenCalledOnce();
+    expect(gain.gain.value).toBe(0.25);
+    view.unmount();
+    expect(context.close).toHaveBeenCalledOnce();
   });
 });

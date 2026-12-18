@@ -72,7 +72,7 @@ test('a wheel turn accelerates and settles near the recorded A24 hub positions',
 })
 
 test.describe('phone', () => {
-  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true })
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true })
   test('a swipe selects, a tap opens, playback requires a separate tap', async ({ page }) => {
     const touch = await page.context().newCDPSession(page)
     for (const x of [285, 250, 200, 160, 130, 115]) {
@@ -97,5 +97,40 @@ test.describe('phone', () => {
     await page.locator('.disc-actions button').first().tap()
     await expect(page.locator('.disc-actions button').first()).toHaveText('Resume')
     expect(await page.evaluate(() => document.body.scrollWidth)).toBe(390)
+  })
+
+  test('active contours animate on touch, vertical disc swipes select and outside swipes scroll', async ({ page }, testInfo) => {
+    const disc = page.locator('.archive-disc.is-active')
+    const path = disc.locator('.disc-hover-contour path').first()
+    expect(await page.evaluate(() => matchMedia('(hover: none)').matches)).toBe(true)
+    await expect(path).toHaveCSS('animation-name', 'contour-touch-orbit')
+    const rotation = () => path.evaluate(el => getComputedStyle(el).transform)
+    const initialRotation = await rotation()
+    await expect.poll(rotation).not.toBe(initialRotation)
+    await page.screenshot({ path: testInfo.outputPath('mobile-disc.png') })
+
+    const touch = await page.context().newCDPSession(page)
+    const swipeUp = async (x: number, startY: number) => {
+      await touch.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y: startY }] })
+      for (const distance of [25, 60, 100, 150, 175]) {
+        await touch.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x, y: startY - distance }] })
+      }
+      await page.waitForTimeout(125)
+      await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+    }
+    const bounds = (await disc.boundingBox())!
+    await swipeUp(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2)
+    await expect(disc).toHaveAttribute('data-release-id', 'dontwannabelikethis')
+    await expect(path).toHaveCSS('animation-name', 'contour-touch-orbit')
+    expect(await page.evaluate(() => scrollY)).toBe(0)
+    await expect(page).toHaveURL(/\/music$/)
+
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await expect(path).toHaveCSS('animation-name', 'none')
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
+    await expect(path).toHaveCSS('animation-name', 'contour-touch-orbit')
+    await swipeUp(20, 600)
+    await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(0)
+    await expect(disc).toHaveAttribute('data-release-id', 'dontwannabelikethis')
   })
 })

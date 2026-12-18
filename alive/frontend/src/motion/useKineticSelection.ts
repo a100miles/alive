@@ -4,14 +4,14 @@ import { useReducedMotion } from '../hooks/useReducedMotion'
 import { clamp, modulo, motion } from './referenceMotion'
 import { advanceDisc, discWheelGoal } from './discMotion'
 
-interface Options { count: number; initial?: number; loop?: boolean; axis: 'x' | 'y'; step: number; mediaOnly?: boolean; snapWheel?: boolean; render: (position: number, velocity: number) => void }
-export function useKineticSelection({ count, initial = 0, loop = false, axis, step, mediaOnly = false, snapWheel = false, render }: Options) {
+interface Options { count: number; initial?: number; loop?: boolean; axis: 'x' | 'y'; step: number; mediaOnly?: boolean; snapWheel?: boolean; touchMediaBothAxes?: boolean; render: (position: number, velocity: number) => void }
+export function useKineticSelection({ count, initial = 0, loop = false, axis, step, mediaOnly = false, snapWheel = false, touchMediaBothAxes = false, render }: Options) {
   const reduced = useReducedMotion()
   const surface = useRef<HTMLDivElement>(null)
   const model = useRef({ position: initial, goal: initial, previous: initial, velocity: 0 })
   const frame = useRef<number | null>(null)
   const renderRef = useRef(render)
-  const drag = useRef<{ id: number; origin: number; start: number; last: number; time: number; velocity: number; moved: boolean } | null>(null)
+  const drag = useRef<{ id: number; originX: number; originY: number; axis: 'x' | 'y'; bothAxes: boolean; start: number; last: number; time: number; velocity: number; moved: boolean } | null>(null)
   const suppress = useRef(0)
   const selectionIntent = useRef<number | null>(null)
   const wheelTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
@@ -124,23 +124,36 @@ export function useKineticSelection({ count, initial = 0, loop = false, axis, st
 
   const pointerDown = (event: PointerEvent<HTMLDivElement>) => {
     if (event.button !== 0 || !event.isPrimary || count < 2) return
-    if (mediaOnly && !(event.target as HTMLElement).closest('button')) return
+    const onMedia = !!(event.target as HTMLElement).closest('button')
+    if (mediaOnly && !onMedia) return
+    // A fresh press is intentional, even immediately after a swipe.
+    suppress.current = 0
     const coordinate = axis === 'x' ? event.clientX : event.clientY
-    drag.current = { id: event.pointerId, origin: coordinate, start: model.current.position, last: coordinate, time: event.timeStamp, velocity: 0, moved: false }
+    drag.current = {
+      id: event.pointerId, originX: event.clientX, originY: event.clientY, axis,
+      bothAxes: touchMediaBothAxes && onMedia && event.pointerType === 'touch',
+      start: model.current.position, last: coordinate, time: event.timeStamp, velocity: 0, moved: false,
+    }
   }
   const pointerMove = (event: PointerEvent<HTMLDivElement>) => {
     const gesture = drag.current
     if (!gesture || gesture.id !== event.pointerId) return
-    const coordinate = axis === 'x' ? event.clientX : event.clientY
-    const distance = gesture.origin - coordinate
+    if (!gesture.moved && gesture.bothAxes) {
+      const dx = Math.abs(event.clientX - gesture.originX)
+      const dy = Math.abs(event.clientY - gesture.originY)
+      gesture.axis = dx >= dy ? 'x' : 'y'
+      gesture.last = gesture.axis === 'x' ? gesture.originX : gesture.originY
+    }
+    const coordinate = gesture.axis === 'x' ? event.clientX : event.clientY
+    const distance = (gesture.axis === 'x' ? gesture.originX : gesture.originY) - coordinate
     if (!gesture.moved && Math.abs(distance) < 6) return
     if (!gesture.moved) {
       clearTimeout(wheelTimer.current)
       selectionIntent.current = null
       gesture.start = model.current.position
+      gesture.moved = true
+      event.currentTarget.setPointerCapture(event.pointerId)
     }
-    gesture.moved = true
-    event.currentTarget.setPointerCapture(event.pointerId)
     gesture.velocity = (gesture.last - coordinate) / Math.max(1, event.timeStamp - gesture.time)
     gesture.last = coordinate; gesture.time = event.timeStamp
     animate(gesture.start + distance / Math.max(1, step), motion.follow)

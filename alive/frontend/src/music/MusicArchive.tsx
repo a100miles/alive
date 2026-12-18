@@ -41,12 +41,13 @@ export function MusicArchive({ releases, tracks }: { releases: Release[]; tracks
       disc.style.visibility = ''
       disc.style.zIndex = String(pose.zIndex)
       disc.style.opacity = String(pose.opacity)
+      disc.style.pointerEvents = pose.opacity === 0 ? 'none' : ''
       disc.style.transform = `perspective(${size * 2}px) translate3d(${pose.x}px,${pose.y}px,0) rotate(${pose.rotationZ}deg) rotateY(${pose.rotationY}deg) rotateX(${pose.rotationX}deg) scale(${pose.scale})`
     })
   }, [width, sceneHeight, size])
   const { surface, index, bind, move, goTo } = useKineticSelection({
     count: items.length, initial: Math.max(0, items.findIndex(item => item.id === homeRelease)),
-    axis: 'x', step: portrait ? width * .5 : size, render, snapWheel: true,
+    axis: 'x', step: portrait ? width * .5 : size, render, snapWheel: true, touchMediaBothAxes: true,
   })
   const { root, detail, opening, open, back } = useReleasePage(items, index, goTo)
   const expanded = detail >= 0

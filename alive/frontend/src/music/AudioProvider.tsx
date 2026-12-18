@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { Release, Track } from '../types';
+import { createMediaVolume } from './mediaVolume';
 
 export type AudioError = 'blocked' | 'failed' | 'missing';
 
@@ -33,6 +34,7 @@ export function formatTime(seconds: number) {
 
 export function AudioProvider({ children, releases, tracks }: { children: ReactNode; releases: Release[]; tracks: Track[] }) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const volumeControl = useRef<ReturnType<typeof createMediaVolume> | null>(null);
   const selectedRef = useRef<string | undefined>(undefined);
   const requestRef = useRef(0);
   const [selected, setSelected] = useState<string>();
@@ -54,10 +56,13 @@ export function AudioProvider({ children, releases, tracks }: { children: ReactN
     const request = invalidatePlay();
     setError('');
     setLoading(true);
-    void audio.play().then(() => {
+    const audioReady = volumeControl.current?.preparePlayback();
+    // Both operations must begin in the same user gesture on iPhone.
+    void Promise.all([audioReady, audio.play()]).then(() => {
       if (request === requestRef.current) setLoading(false);
     }).catch((reason: unknown) => {
       if (request !== requestRef.current) return;
+      audio.pause();
       setPlaying(false);
       setLoading(false);
       const blocked = reason instanceof DOMException && reason.name === 'NotAllowedError';
@@ -106,7 +111,7 @@ export function AudioProvider({ children, releases, tracks }: { children: ReactN
   useEffect(() => {
     const audio = new Audio();
     audio.preload = 'metadata';
-    audio.volume = 0.8;
+    volumeControl.current = createMediaVolume(audio, 0.8);
     audioRef.current = audio;
     const onPlay = () => { setPlaying(true); setLoading(false); setError(''); };
     const onPause = () => { setPlaying(false); setLoading(false); };
@@ -139,6 +144,8 @@ export function AudioProvider({ children, releases, tracks }: { children: ReactN
       audio.removeAttribute('src');
       audio.load();
       audioRef.current = null;
+      volumeControl.current?.dispose();
+      volumeControl.current = null;
     };
   }, [choose, invalidatePlay]);
 
@@ -186,15 +193,13 @@ export function AudioProvider({ children, releases, tracks }: { children: ReactN
   const setVolume = useCallback((value: number) => {
     if (!Number.isFinite(value)) return;
     const level = Math.min(1, Math.max(0, value));
-    if (audioRef.current) { audioRef.current.volume = level; audioRef.current.muted = false; }
+    volumeControl.current?.setVolume(level);
     updateVolume(level);
     setMuted(false);
   }, []);
   const toggleMute = useCallback(() => {
-    const audio = audioRef.current;
-    if (!audio) return;
-    audio.muted = !audio.muted;
-    setMuted(audio.muted);
+    const control = volumeControl.current;
+    if (control) setMuted(control.toggleMute());
   }, []);
 
   return <AudioContext.Provider value={{ choose, toggle, close, next, previous, seek, setVolume, toggleMute, track, release, playing, loading, error, currentTime, duration, volume, muted }}>{children}</AudioContext.Provider>;
